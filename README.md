@@ -121,21 +121,21 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 ### 2.1.329 ◆◆◆◇
 
+- Task list and controls
+  - 🔴 Added a transcript notice naming the stopped job when you stop a scheduled task from `/tasks`.
+  - 🟢 Added this session's scheduled tasks, `/loop` wakeups, goal, and forks to the full `/tasks` dialog, where you can stop them after confirming.
+  - 🟢 Listed scheduled jobs in `/tasks` with their next run time and let users stop a job there, clearing its queued prompts and canceling the session's pending loop wakeups when stopping a loop.
 - Teleport and cloud sessions
   - 🔴 Changed `/teleport` to refuse a move that would lose an unsent draft, including one you've stashed.
   - 🟢 Fixed `/teleport` to pull a different cloud session into a fresh session and leave the old one available in `/resume` when the local session is resumable and `tengu_mellow_prism` is on, as it is by default.
 - Code review
   - 🔴 Changed `/code-review` to fetch the named GitLab merge request diff with `glab mr diff`, and only use files in the checkout for context or fixes if they match that diff.
+  - 🔴 Changed the medium and higher `/code-review` prompts on most models to run the default-branch diff on its own when there's no target, look up repository instructions separately, and avoid shell forms that trigger unnecessary approval prompts.
   - 🟢 Changed `/code-review` to fetch the named GitHub pull request diff with `gh pr diff`, and only use files in the checkout for context or fixes if they match that diff.
   - 🟢 Changed `/code-review` on most models to compare the whole branch against the default branch when you don't name a target.
   - 🟢 Changed `/code-review` with a pull request URL or with a pull request number and `--fix` to stop without reviewing if it can't read the pull request diff.
-- Settings and config saves
-  - 🔴 Made the consumer terms and data-sharing screens ignore quick or mixed-in keypresses that could turn on model improvement by accident, and dim the opt-in control while it can't be used.
-  - 🔴 Added notices to the `/config` rows for Show tips, Reduce motion, and Output style when a local settings file overrides the choice.
-  - 🔴 Changed `/config` so closing a picker returns to the settings page it was opened from.
-  - 🟢 Fixed global and project config saves after startup had to use defaults: if the file may be readable again just before replacement, Claude Code restarts the save so it can merge the edit into the existing config.
 
-[All 2,042 changes in 2.1.329](releases/2.1.329.md)
+[All 2,100 changes in 2.1.329](releases/2.1.329.md)
 
 ---
 
