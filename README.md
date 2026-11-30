@@ -119,11 +119,11 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 ---
 
-### 2.1.329 ◆◆◆◇
+### 2.1.329 ◆◆◆◆
 
 - Task list and controls
   - 🔴 Added a transcript notice naming the stopped job when you stop a scheduled task from `/tasks`.
-  - 🟢 Added this session's scheduled tasks, `/loop` wakeups, goal, and forks to the full `/tasks` dialog, where you can stop them after confirming.
+  - 🟢 Added this session's scheduled tasks, `/loop` wakeups, and forks to the full `/tasks` dialog, plus the goal when the workspace is local, with confirmation before stopping work or clearing the goal.
   - 🟢 Listed scheduled jobs in `/tasks` with their next run time and let users stop a job there, clearing its queued prompts and canceling the session's pending loop wakeups when stopping a loop.
 - Teleport and cloud sessions
   - 🔴 Changed `/teleport` to refuse a move that would lose an unsent draft, including one you've stashed.
@@ -135,7 +135,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🟢 Changed `/code-review` on most models to compare the whole branch against the default branch when you don't name a target.
   - 🟢 Changed `/code-review` with a pull request URL or with a pull request number and `--fix` to stop without reviewing if it can't read the pull request diff.
 
-[All 2,100 changes in 2.1.329](releases/2.1.329.md)
+[All 2,113 changes in 2.1.329](releases/2.1.329.md)
 
 ---
 
