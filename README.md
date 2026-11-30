@@ -60,7 +60,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 # Changelog
 
-### 2.1.332 ◆◆◇◇
+### 2.1.332 ◆◆◆◇
 
 - Feedback and usage
   - 🔴 Changed `/context`'s MCP attachment estimates to use the current session and permission context when deciding which server instructions apply.
@@ -75,7 +75,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Changed Ctrl+R prompt history search to skip nonmatching and duplicate entries during the scan, including entries whose collapsed pasted text doesn't match.
   - 🔴 Changed the prompt-history picker to reuse the previous matches as you extend the query, including matches inside collapsed pasted text.
 
-[All 1,913 changes in 2.1.332](releases/2.1.332.md)
+[All 1,916 changes in 2.1.332](releases/2.1.332.md)
 
 ---
 
