@@ -60,22 +60,22 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 # Changelog
 
-### 2.1.332 ◆◆◆◇
+### 2.1.332 ◆◆◆◆
 
 - Feedback and usage
   - 🔴 Changed `/context`'s MCP attachment estimates to use the current session and permission context when deciding which server instructions apply.
   - 🟢 Changed `/context` to show a more compact summary of MCP tools, agents, memory files, and skills, with `/context all` shown as the way to expand them.
   - 🟢 Changed `/context` to put the model and total token count beside the usage graphic, under “Context usage,” with the category list labeled “Estimated tokens by category.”
-  - 🟢 Changed the compact `/context` summary to show nonzero context-item counts and mark types loaded on demand.
-  - 🟢 Changed `/stats` to give the terminal time to respond while it reads and counts entries in long session logs.
+  - 🟢 Changed `/stats` to give the terminal time to respond while parsing session logs over 1 MiB a line at a time and counting their entries.
   - 🟢 Fixed Claude Code using an expired rate-limit rejection to suggest waiting after the reset time has already passed.
   - 🟢 Changed the terminal's rate-limit options to appear only on an actual API error rather than on matching text in a normal reply.
 - Terminal input and dialogs
-  - 🔴 Routed the composer’s history search shortcut to the history picker in interactive fullscreen sessions.
   - 🔴 Changed Ctrl+R prompt history search to skip nonmatching and duplicate entries during the scan, including entries whose collapsed pasted text doesn't match.
-  - 🔴 Changed the prompt-history picker to reuse the previous matches as you extend the query, including matches inside collapsed pasted text.
+  - 🔴 Changed the fullscreen prompt-history picker to narrow the previous matches as you extend a search instead of starting from the full history each time.
+  - 🔴 Sped up word navigation and editing in long terminal inputs by reusing wrapped text measurements and checking nearby text before breaking the whole input into words or characters.
+  - 🔴 Changed `/terminal-setup` for Zed to print a copyable Shift+Enter binding even if the linked keymap is missing, while still leaving symbolic links alone.
 
-[All 1,916 changes in 2.1.332](releases/2.1.332.md)
+[All 1,948 changes in 2.1.332](releases/2.1.332.md)
 
 ---
 
