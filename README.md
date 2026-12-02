@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 109 releases from 2.1.**111** to 2.1.**332**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 110 releases from 2.1.**111** to 2.1.**333**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -59,6 +59,29 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.333 ◆◆◇◇
+
+- Project instructions and skills
+  - 🔴 Changed `CLAUDE.md` loading to include project instructions from added folders you've already trusted without `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD`; setting that variable to a false value turns this off.
+  - 🔴 Changed project instruction discovery to skip files found in a different repository unless that repository is trusted, when `tengu_gleaming_perlis` is on, as it is by default.
+- Shell permission checks
+  - 🔴 Changed Bash permission checks to honor explicit ask rules before automatically allowing sandboxed commands when `tengu_agile_possum` is on (it ships on).
+  - 🔴 Removed an auto-mode exception that could let a subagent launch go ahead when the permission classifier ran out of room for the conversation; Claude Code now falls back to the usual prompt or refusal, depending on the session.
+  - 🔴 Changed Bash to skip its in-process shortcut when the session has a file-read restriction so the command runs through the shell path with that restriction.
+- Stopping turns and queued input
+  - 🔴 Changed stopping a turn in the terminal to also stop shell commands that were moved to the background without your asking, such as to deliver a message you sent, if their original timeout hasn't passed; stopping background work says how many commands stopped.
+- Questions and previews
+  - 🔴 Changed `AskUserQuestion` to tell Claude which questions you skipped and that a skip isn't a yes.
+- Terminal activity and status
+  - 🔴 Changed the terminal activity line to describe simple Bash commands in plain language and combine repeated labels, falling back to the usual tool label when the command isn't safe to summarize.
+  - 🔴 Added plain-language labels for simple PowerShell file reads, directory listings, searches, Git status, diffs and history, and test runs in the terminal activity line.
+- Local code review
+  - 🔴 Changed local `/code-review` to verify the diff from the whole repository even when launched in a subdirectory, and tightened the revision expressions it accepts for that check.
+
+[All 3,392 changes in 2.1.333](releases/2.1.333.md)
+
+---
 
 ### 2.1.332 ◆◆◆◆
 
