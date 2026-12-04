@@ -60,12 +60,12 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 # Changelog
 
-### 2.1.336 ◆◆◇◇
+### 2.1.336 ◆◆◆◆
 
-- 🔴 Added a December 17 startup notice for eligible Sonnet 4.6 sessions and a follow-up when the saved default moves to Sonnet 5.5, each with a `/model` shortcut, behind `tengu_iterative_dusk`, which is off by default.
+- 🔴 Added a December 17 startup notice for eligible Sonnet 4.6 sessions and a follow-up for up to 90 days after that date when the saved default moves to Sonnet 5.5, each with a `/model` shortcut; the first notice and the migration use `tengu_iterative_dusk`, which ships off.
 - 🔴 Changed rewind and dropped-turn resume to leave synthetic continuation text out of the editable prompt.
 - 🔴 Changed `/doctor` and the settings warnings to include the detail attached to a configuration problem.
-- 🔴 Added an unread file reference for oversized `@` attachments that a Remote Control client or SDK host sends with your message, so Claude can see which file you named even when it can't read the contents into the prompt.
+- 🔴 Changed eligible host-provided `@` attachments to fall back to an unread file reference when the file data won't fit in the prompt and file mentions are enabled, so Claude can still see which file you named.
 - 🔴 Changed `/config key=value` to mark the command output as an error when any requested setting change fails.
 - Fullscreen click handling
   - 🔴 Shortened the time fullscreen scroll controls suppress click events on the same row after mouse-down from one second to 350 milliseconds.
@@ -75,7 +75,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - Worktree sessions
   - 🔴 Added a warning when Git took too long to count the uncommitted files in a worktree you're exiting.
 
-[All 1,420 changes in 2.1.336](releases/2.1.336.md)
+[All 1,451 changes in 2.1.336](releases/2.1.336.md)
 
 ---
 
