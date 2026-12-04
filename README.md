@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 112 releases from 2.1.**111** to 2.1.**335**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 113 releases from 2.1.**111** to 2.1.**336**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -59,6 +59,25 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.336 ◆◆◇◇
+
+- 🔴 Added a December 17 startup notice for eligible Sonnet 4.6 sessions and a follow-up when the saved default moves to Sonnet 5.5, each with a `/model` shortcut, behind `tengu_iterative_dusk`, which is off by default.
+- 🔴 Changed rewind and dropped-turn resume to leave synthetic continuation text out of the editable prompt.
+- 🔴 Changed `/doctor` and the settings warnings to include the detail attached to a configuration problem.
+- 🔴 Added an unread file reference for oversized `@` attachments that a Remote Control client or SDK host sends with your message, so Claude can see which file you named even when it can't read the contents into the prompt.
+- 🔴 Changed `/config key=value` to mark the command output as an error when any requested setting change fails.
+- Fullscreen click handling
+  - 🔴 Shortened the time fullscreen scroll controls suppress click events on the same row after mouse-down from one second to 350 milliseconds.
+  - 🟢 Fixed fullscreen clicks on links and buttons sometimes needing a second click by dropping the initial delay while still ignoring the click that activated the window.
+  - 🟢 Fixed clicks on fullscreen dialogs and mod-drawn controls sometimes just focusing the terminal instead of activating the control.
+- 🔴 Changed the terminal's selection lists to keep showing option numbers and accepting number keys and Space after you click an option, instead of ignoring them until you press Up or Down.
+- Worktree sessions
+  - 🔴 Added a warning when Git took too long to count the uncommitted files in a worktree you're exiting.
+
+[All 1,420 changes in 2.1.336](releases/2.1.336.md)
+
+---
 
 ### 2.1.335 ◆◆◇◇
 
