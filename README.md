@@ -60,7 +60,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 # Changelog
 
-### 2.1.333 ◆◆◇◇
+### 2.1.333 ◆◆◆◇
 
 - Project instructions and skills
   - 🔴 Changed `CLAUDE.md` loading to include project instructions from added folders you've already trusted without `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD`; setting that variable to a false value turns this off.
@@ -79,7 +79,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - Local code review
   - 🔴 Changed local `/code-review` to verify the diff from the whole repository even when launched in a subdirectory, and tightened the revision expressions it accepts for that check.
 
-[All 3,392 changes in 2.1.333](releases/2.1.333.md)
+[All 3,398 changes in 2.1.333](releases/2.1.333.md)
 
 ---
 
