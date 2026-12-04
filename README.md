@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 111 releases from 2.1.**111** to 2.1.**334**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 112 releases from 2.1.**111** to 2.1.**335**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -59,6 +59,27 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.335 ◆◆◇◇
+
+- User config file reads and warnings
+  - 🔴 Added a warning when Claude Code can't read its user config because the file's owner-read permission is off, saying the run uses default settings and won't save changes to the file, with a `chmod u+rw` command to fix it.
+  - 🟢 Fixed startup overwriting `~/.claude.json` with defaults after a disk or network read error, and added a warning with the backup location.
+  - 🟢 Fixed config saves to leave `~/.claude.json` alone when it couldn't be read at startup and still can't be read when the save runs.
+- 🔴 Changed auto mode to check risky tool allowances even when a rule names arguments or comes from `--allowed-tools`.
+- Updates below version 2.1.269
+  - 🔴 Blocked forced downgrades below version `2.1.269` and added `tengu_forced_downgrade_below_floor` to record when the updater refuses one.
+  - 🔴 Changed native release-channel updates to skip a target older than 2.1.269 before attempting to install it when the running build is already at or above 2.1.269.
+- Model mixes
+  - 🔴 Added a warning in interactive sessions, and a system message in SDK sessions, when the model mix you picked isn't available and another model answers.
+  - 🔴 Added a warning when an explicit effort choice or `CLAUDE_CODE_EFFORT_LEVEL` won't apply because the selected model mix fixes the effort level.
+  - 🔴 Changed `/effort` to say the effort is fixed, instead of accepting a change, when the current model mix sets the effort level.
+- MCP OAuth tokens and retries
+  - 🔴 Changed MCP OAuth to retry an eligible authentication failure with a newer token when one can be found or refreshed.
+
+[All 1,100 changes in 2.1.335](releases/2.1.335.md)
+
+---
 
 ### 2.1.334 ◆◆◇◇
 
