@@ -79,7 +79,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 ---
 
-### 2.1.335 ◆◆◇◇
+### 2.1.335 ◆◆◆◆
 
 - User config file reads and warnings
   - 🔴 Added a warning when Claude Code can't read its user config because the file's owner-read permission is off, saying the run uses default settings and won't save changes to the file, with a `chmod u+rw` command to fix it.
@@ -96,7 +96,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - MCP OAuth tokens and retries
   - 🔴 Changed MCP OAuth to retry an eligible authentication failure with a newer token when one can be found or refreshed.
 
-[All 1,100 changes in 2.1.335](releases/2.1.335.md)
+[All 1,154 changes in 2.1.335](releases/2.1.335.md)
 
 ---
 
