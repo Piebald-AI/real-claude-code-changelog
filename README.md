@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 113 releases from 2.1.**111** to 2.1.**336**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 114 releases from 2.1.**111** to 2.1.**337**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -59,6 +59,23 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.337 ◆◆◆◆
+
+- 🔴 Fixed subagent launches that would silently skip the agent's hooks because the folder's earlier trust no longer applies: Claude Code now refuses to start the agent and explains why retrying won't help.
+- 🔴 Changed `claude -p` to stop with an error when the agent it runs as, from `--agent` or the `agent` setting, has hooks and its folder's earlier Yes no longer counts, unless `--input-format` is `stream-json`.
+- 🔴 Changed shell checks to treat writes to Docker client configuration, contexts and CLI plugins as sensitive, including writes under the user's `.docker` folder.
+- 🔴 Changed `docker logs` and `docker inspect` to stop counting as read-only commands that run without asking when an argument holds a `..` path step or a percent-encoded dot, slash or backslash.
+- 🔴 Fixed skill, command, and hook argument substitution so simple `awk` field references keep their shell meaning instead of being filled with positional arguments.
+- 🔴 Changed inline shell expansion in skills and commands to skip steps that would read more than a simple single value from a link, paste, or attachment, with `tengu_witty_crescent` on by default.
+- 🔴 Changed `/resume` to leave sessions launched by another session out of the list when opened from a regular session.
+- 🔴 Added a notice when a server-side model fallback removes part of a reply containing tool calls, naming affected tools and warning that any tool that started may still have made changes.
+- 🔴 Fixed file mentions so an attachment isn't sent with stale bytes when a prompt or turn-start hook rewrites the file after it's first read.
+- 🔴 Added on-demand loading of older tool results from disk when their expanded rows come into view in a fullscreen transcript, for results the session had already saved and dropped from memory.
+
+[All 1,781 changes in 2.1.337](releases/2.1.337.md)
+
+---
 
 ### 2.1.336 ◆◆◆◆
 
