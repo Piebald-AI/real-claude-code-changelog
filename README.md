@@ -100,22 +100,22 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 ---
 
-### 2.1.334 ◆◆◇◇
+### 2.1.334 ◆◆◆◆
 
 - Auto-compact window
   - 🔴 Changed the auto-compact rollout dialog and notices to be remembered for each signed-in account, or for the device when there's no account, so they don't come back after you've seen or answered them.
-  - 🔴 Added a one-time terminal notice for eligible models moving to a smaller automatic compaction window, with choices to apply the new default to all models, apply it only to the current model, or keep the current setting.
-  - 🔴 Added a local terminal prompt offering a lower auto-compact window on startup or after a completed turn when the `tengu_glimmering_blanket` rollout or the provider fallback gives the current model a smaller window.
+  - 🔴 Added a one-time local terminal notice at eligible startup or after a completed turn when the `tengu_glimmering_blanket` rollout or provider fallback gives the current model a smaller automatic compaction window, with choices to use the new default for all eligible models or only the current model, or save a 1M-token window for eligible models still on auto without changing previously set sizes.
   - 🔴 Changed `/autocompact` to accept `auto all`, `auto model`, `keep all` and `not now` for the per-model auto-compact rollout choices.
   - 🔴 Changed `/autocompact` to show the resolved size for Auto when known and explain when the window was raised for this conversation.
-  - 🔴 Added a reason in `/config` when the Auto-compact window can't be changed because an environment override or organization policy sets it.
-  - 🟢 Changed eligible 1M-model sessions to use an automatic compaction window near 400,000 tokens during the `tengu_glimmering_blanket` rollout, including `-p` and Agent SDK sessions, with a local default for eligible sessions that can't get the remote flag.
-  - 🟢 Added an Auto-compact window row to `/config` for seeing and changing the active model's `/autocompact` size.
+  - 🔴 Added a reason in local `/config` when the Auto-compact window can't be changed because an environment override or organization policy sets it.
+  - 🟢 Changed eligible 1M-model sessions, including `-p` and Agent SDK sessions, to use per-model automatic compaction windows from `tengu_glimmering_blanket`, with a 400,000-token local default when the rollout can't be reached and the model has no competing default.
+  - 🟢 Added an Auto-compact window row to local `/config` when user settings are available, for seeing and changing the active model's `/autocompact` size.
 - Prompt input and suggestions
+  - 🔴 Fixed pasted text getting swallowed when a dialog passes it back to the prompt.
   - 🔴 Fixed quoted `@`-mention completion replacing unrelated text after the cursor when the mention's closing quote is missing.
-  - 🟢 Fixed pasted text getting swallowed while the terminal waits for the next key in a chord, or while a dialog is passing the paste back to the prompt.
+  - 🟢 Fixed pasting text while a keyboard shortcut is waiting for its next key, so the paste cancels the shortcut instead of disappearing.
 
-[All 1,419 changes in 2.1.334](releases/2.1.334.md)
+[All 1,426 changes in 2.1.334](releases/2.1.334.md)
 
 ---
 
