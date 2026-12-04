@@ -79,7 +79,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - Local code review
   - 🔴 Changed local `/code-review` to verify the diff from the whole repository even when launched in a subdirectory, and tightened the revision expressions it accepts for that check.
 
-[All 3,398 changes in 2.1.333](releases/2.1.333.md)
+[All 3,400 changes in 2.1.333](releases/2.1.333.md)
 
 ---
 
