@@ -47,6 +47,8 @@ Naturally, we include entries that are also in the official changelog; therefore
 
 2. Anthropic can alter Claude Code's behavior without code changes by dynamically enabling feature flags in the [GrowthBook](https://www.growthbook.io) console.
 
+3. Starting with 2.1.339, the Linux x64 CLI shipped as compiled code without its JavaScript bundle. When an entry says it covers the release's text, it can miss behavior changes that don't change the wording.
+
 ## Have you found something we missed?
 
 If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-changelog/issues/new).
