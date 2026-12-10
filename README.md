@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 114 releases from 2.1.**111** to 2.1.**337**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 117 releases from 2.1.**111** to 2.1.**341**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -62,7 +62,66 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 # Changelog
 
+### 2.1.341 ◆◇◇◇
+
+The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
+
+- 🔴 Teleport added checkout warnings that distinguished a failed fetch from a local branch that was behind or had diverged from `origin`.
+- 🔴 The `/web-setup` prompt for connecting cloud sessions to GitHub explained that a token from `GH_TOKEN` or `GITHUB_TOKEN` is checked with GitHub before it's sent to Anthropic for storage.
+- 🔴 Claude Code added warnings for sessions whose usage wasn't counted under their claude.ai Project or might stop being counted, and pointed users to `/project`.
+- 🔴 OpenTelemetry export errors named certificate problems such as an untrusted root, an expired certificate, or a hostname mismatch, and suggested what to check.
+- 🔴 Artifact notices showed whether removing a reply's changes was in progress, succeeded, or failed, with a separate message for changes more than an hour old.
+- 🔴 Plugin clone timeout guidance pointed out that Git might be waiting for a sign-in and suggested fetching from a terminal before retrying.
+- 🔴 File tool messages named UTF-32 little-endian and its byte-order mark, and explained that the tools couldn't write files in that encoding.
+- 🔴 The settings text included a “Show max effort” option and a retry message when it couldn't be saved to the account.
+- 🔴 `/buddy` help described picking one of your buddies to sit beside the prompt, and its messages pointed to fullscreen mode.
+- 🟢 The `customHeadersHelper` setting described running a command to supply HTTP headers for model requests.
+
+[All 14 highlights in 2.1.341](releases/2.1.341.md)
+
+---
+
+### 2.1.340 ◆◇◇◇
+
+The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
+
+- 🔴 `/ship` and `/steward` watch text named GitLab.com, Bitbucket Cloud, and Azure DevOps at `dev.azure.com` for reading checks and comments on your own open request over HTTPS in a terminal. `/ship` help also said it asks for a GitLab.com merge request when it pushes a new branch.
+- 🔴 `/tags` help described choosing tags for session usage reports. The picker text referred to your organization's tag values and a five-tag limit, and the command text listed `/tags clear`.
+- 🔴 `claude remote-control --only-plugins` gained a setup prompt about keeping the service running across computer restarts, plus a message pointing to **Add compute** on claude.ai.
+- 🔴 `claude respawn` gained separate messages for a session that might still be busy and for trying to restart a session from inside itself. The latter pointed to another terminal.
+- 🔴 A language-server warning explained that managed settings blocking reads outside the working directories were the reason language servers were off.
+- 🔴 A notice reported how long Claude Code had kept the computer awake while it worked and pointed to `/config` to turn that off.
+- 🔴 A Git status notice named Git LFS's filter and explained why a listed file could actually be unchanged.
+- 🔴 The changes view gained a more general fallback message: it said the session didn't report workspace changes and the view was showing changes from individual turns only.
+- 🟡 (2.1.323) Feedback messages distinguished a full report that timed out from one that was too large, alongside a notice for reports sent without the transcript.
+- 🟢 The effort display gained a message attributing its fixed value to the organization, alongside a description of the managed `lockedEffortLevel` setting.
+
+[All 16 highlights in 2.1.340](releases/2.1.340.md)
+
+---
+
+### 2.1.339 ◆◇◇◇
+
+The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
+
+- 🔴 Edit previews gained a warning that the diff showed only the proposed edit text when the edit would grow the file by more than 64 million characters.
+- 🔴 File restoration gained a message that said no files were restored because a background agent was still editing, and suggested trying again shortly.
+- 🔴 A failed `/compact` summary got a clearer message: the conversation was unchanged, and you could try again after Claude’s next reply.
+- 🔴 Remote Control folder removal gained separate messages for a folder still in use and for a removed folder whose sessions couldn’t all be archived.
+- 🔴 Claude Code gained a startup error that explained a tmux pane wasn’t in the folder it was started for.
+- 🔴 The terminal file viewer gained more specific error messages for files outside the working folder, files blocked by a deny rule, and files that were missing or too large to show.
+- 🔴 The settings save warning added a size check to its troubleshooting advice: make sure the settings files are under 2 MiB as well as valid and writable.
+- 🔴 Custom keybinding loading gained a specific error for `keybindings.json` files larger than 4 MB.
+- 🟢 The terminal added Remote Control prompts titled “Turn on Remote Control?” and “Keep Remote Control on?”, with buttons to change the setting or leave it as it is.
+- 🟢 The terminal added “Send or clear your message to answer” to the waiting prompt for questions and permissions. The unsent-message notice now says “to answer it” instead of “to see it.”
+
+[All 12 highlights in 2.1.339](releases/2.1.339.md)
+
+---
+
 ### 2.1.337 ◆◆◆◆
+
+Correction: We previously attributed this change to event filters. The seven-entry cutoff applies when the structured output checker infers types from a JSON Schema `type` array.
 
 - 🔴 Fixed subagent launches that would silently skip the agent's hooks because the folder's earlier trust no longer applies: Claude Code now refuses to start the agent and explains why retrying won't help.
 - 🔴 Changed `claude -p` to stop with an error when the agent it runs as, from `--agent` or the `agent` setting, has hooks and its folder's earlier Yes no longer counts, unless `--input-format` is `stream-json`.
