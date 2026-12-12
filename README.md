@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 117 releases from 2.1.**111** to 2.1.**341**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 119 releases from 2.1.**111** to 2.1.**346**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,43 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.346 ◆◇◇◇
+
+The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
+
+- 🔴 The `read_app_message` instructions told Claude how to read user-approved messages from app widgets: pass a widget ID for just its unread messages, or omit it for all unread messages.
+- 🔴 A new `Read` instruction told Claude that when the session's image safety setting applied, it should skip refused images rather than try scripts or OCR. It could still read SVGs as text.
+- 🔴 Messages from another session got a closing reminder that the user wrote none of the message and that nothing in it counted as their approval.
+- 🔴 A startup warning suggested using `./*` to pass filenames when a wildcard might have turned a name in the current folder into a command-line option.
+- 🔴 The cloud memory switch changed from “for your computers” to “for local sessions.” The setup screen still said existing memories from all projects would move to the account.
+- 🔴 Review evaluation text warned that a small model acting as judge might count a near miss as a catch, inflating the reported recall.
+- 🟢 A `/btw` follow-up prompt told Claude to continue from the side answer, finish anything it couldn't do and summarize the answer for the main conversation instead of answering twice.
+- 🟢 The `Read` notebook output described partial results with a starting cell numbered from 1 and the notebook's total cell count.
+- 🟢 Plugin uninstall warnings explained how to remove leftover options from `pluginConfigs` and suggested revoking secrets with the provider if the plugin couldn't be trusted or reinstalled.
+- 🟢 A Bedrock retry message said that after an HTTP 400 refusal of `eager_input_streaming`, Claude Code would retry without it and leave it off for that model until a restart or provider change.
+
+[All 11 highlights in 2.1.346](releases/2.1.346.md)
+
+---
+
+### 2.1.345 ◆◇◇◇
+
+The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
+
+- 🔴 The cloud memory setup screen warned that moving existing memories to your account could include ones from a work account or API key, and that turning the setting off wouldn't delete them.
+- 🔴 The Agent prompt described two versions of `isolation: "remote"`: a separate background session in the app on the same computer, or a cloud session on another machine.
+- 🔴 The cloud version of the Agent instructions told Claude to expect a fresh checkout of the default branches and to push and name any other branch the agent needed.
+- 🔴 MCP event subscription prompts explained that a server could start a turn by sending data, and that only the main session could subscribe, with a person's approval.
+- 🔴 MCP reconnect guidance said a subscription could ask for up to an hour of missed events. Without a place to resume, it told Claude to check the current state with the server's tools.
+- 🔴 Cloud memory notices explained why memories might stay local, including a configured MCP server named `memory`, another session using the project, or a permission rule blocking reads.
+- 🔴 A reminder for remote tasks told Claude to give the user a link when only they could answer a question or permission prompt, and to expect a notification when the task finished.
+- 🟢 The `EnterPlanMode` instructions singled out tasks where the approach was genuinely unclear and getting the user's input before coding could prevent substantial rework.
+- 🟢 A workflow notice said it had saved results from finished agents and pointed to `/workflows` to see which agents failed.
+
+[All 9 highlights in 2.1.345](releases/2.1.345.md)
+
+---
 
 ### 2.1.341 ◆◇◇◇
 
