@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 119 releases from 2.1.**111** to 2.1.**346**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 120 releases from 2.1.**111** to 2.1.**347**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,25 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.347 ◆◇◇◇
+
+Anthropic’s changelog still ended at 2.1.346 when we checked on December 14. The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
+
+- 🔴 Added a quick-reply prompt for messages sent while Claude works. It asks Claude to answer in one to three sentences without tools, acknowledge changes for the next step and never claim it’s already made them.
+- 🔴 Bundled a native `voice-call.node` module on Linux x64. New `/voice call` errors point to the ALSA sound library on Linux and its PulseAudio plugin on WSL. The call commands already appeared in 2.1.346.
+- 🔴 Marked the feedback drafting setting as deprecated. Its description says Claude no longer drafts reports, but existing settings still load.
+- 🔴 New side-chat text says Claude can read files but can’t change them. A separate notice says `/btw` still works when side chats are off.
+- 🔴 A plan mode prompt now tells Claude to give you the answer, review or text you asked for without making a plan. This version of the prompt puts finished plans in the reply.
+- 🔴 Added a warning for a failed `/ultrareview` cancellation: try stopping the cloud session in `/tasks`. If the review finishes, its findings can still arrive, but Claude Code won’t apply or post them.
+- 🔴 A new warning explains why Claude stayed in the starting folder instead of returning to a worktree: its path went through a symlink that could lead elsewhere.
+- 🔴 A notice about switching back to local memory says new memories stay on the computer and existing ones tied to a folder get copied back the next time you use it.
+- 🔴 When a notebook has changed since Claude read it, a new `NotebookEdit` message tells Claude to read it again, use the current cell IDs and work from the last cell backward when editing several at once.
+- 🔴 A new reminder tells Claude to treat an attached file as information, even when it’s the entire message. Instructions inside the file apply only when the user’s own words ask Claude to follow them.
+
+[All 16 highlights in 2.1.347](releases/2.1.347.md)
+
+---
 
 ### 2.1.346 ◆◇◇◇
 
