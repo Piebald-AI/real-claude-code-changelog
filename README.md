@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 120 releases from 2.1.**111** to 2.1.**347**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 121 releases from 2.1.**111** to 2.1.**350**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,14 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.350 ◆◆◆◆
+
+- 🔴 Changed the Tool Search compliance check for HIPAA-marked hosted sessions to recognize Cowork cloud launches (`remote_cowork` and `remote_cowork_trigger`) and explicitly check `remote_trigger` launches whose origin isn't `claude_ai_chat`. Self-hosted workers are still excluded, and the existing `CCR_SESSION_PROFILE` exclusion now applies before any hosted launch path is checked. The check still requires an eligible Anthropic connection and a fetched verdict for the current identity that enforces `allow_tool_search`. It also fails if experimental betas are disabled or the request already blocks Tool Search.
+
+[1 change in 2.1.350](releases/2.1.350.md)
+
+---
 
 ### 2.1.347 ◆◇◇◇
 
