@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 121 releases from 2.1.**111** to 2.1.**350**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 123 releases from 2.1.**111** to 2.1.**354**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,38 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.354 ◆◆◆◆
+
+- Model aliases, defaults and fallbacks
+  - 🔴 Changed the fallback models for `claude-opus-5-6` and `claude-sonnet-5-6` when a safety check stops their response: each now has its own built-in list instead of a general one, so depending on the check, Opus 5.6 falls back to Opus 5.5, Opus 5 or Opus 4.8, and Sonnet 5.6 to Sonnet 5.5 or Sonnet 5; the Sonnet one applies only where your provider offers that model.
+  - 🔴 Fixed the `opus[1m]` alias being able to resolve to a model name with a repeated `[1m]` suffix when the substituted model already ended in one.
+- Fast mode
+  - 🔴 Changed fast mode so Claude Opus 5.6 on the Anthropic API is no longer assumed to support it just because its name contains `opus-5`; unless Claude Code's model data says it does, Opus 5.6 runs at standard speed while your fast mode setting stays on.
+  - 🔴 Added a startup notice for local sessions on the Anthropic API when Fast mode is on, Opus 5.6 is running at standard speed, and `/fast` can switch to a model that supports it: `<model> runs at standard speed · /fast switches to <model>`; it appears up to three times behind `tengu_mellow_plinth` (on by default) and clears when the condition no longer applies.
+  - 🔴 Changed fast mode on the Anthropic API to switch you from a model without fast mode to `claude-opus-5-5` instead of `opus` when `opus` is Claude Opus 5.6 and that model doesn't offer fast mode.
+  - 🟢 Added a startup model switch behind `tengu_tidal_juniper` (on by default) for eligible local foreground sessions on the Anthropic API that would start on Opus 5.6 through the default model or a saved `opus` setting: when Fast mode is enabled and available but Opus 5.6 can't run fast, Claude Code starts them on Opus 5.5 instead, unless you've saved a preference for Opus 5.6 over Fast mode.
+  - 🟢 Added a startup notice for local sessions, `Staying on <model> for fast mode · /model to try <model>`, shown up to three times when fast mode keeps the startup model; showing it logs `fast_mode_kept_notice`.
+  - 🟢 Changed Claude Code on the Anthropic API to remember when you picked Opus 5.6 with Fast mode on even though it couldn't run fast: it then stops keeping your startup model on Opus 5.5 for Fast mode until your next Fast mode choice.
+- Subagents
+  - 🔴 Added reuse of a finished subagent's file-read history when it runs again while the session is still open, so it can edit a file it already read without reading it again if the file hasn't changed. This doesn't apply to teammates, Workflow agents, forked subagents, subagents in Code Mode or sessions without a disk.
+  - 🟢 Changed the `Concurrent subagent limit reached` error to tell Claude to wait for one of its own subagents to finish, then retry without asking. It tells Claude not to poll or retry early, not to retry if it started none, and to ask before continuing if you stop all of them. This applies when `tengu_amber_kestrel` is off, its default.
+
+[All 2,364 changes in 2.1.354](releases/2.1.354.md)
+
+---
+
+### 2.1.351 ◆◆◆◆
+
+- 🔴 Changed where Claude Code puts the prompt cache marker when tools change mid-conversation: it now passes over an inline `tool_addition` that only repeats the `description` and `input_schema` of the tool already in effect (after earlier definitions and removals) to mark an earlier block in the same update when there's one it can use.
+- Second prompt cache marker in message-thread requests
+  - 🔴 Added a second prompt cache marker for long turns in message-thread requests behind `tengu_buzzing_peacock`, off by default; Claude Code marks the first eligible block before the last marker, if there is one, when the request has fewer than two cache markers and at least 15 new blocks up to and including the last marker, counting consecutive tool calls or consecutive tool results within a message as one block.
+  - 🔴 Added `tengu_dreamy_sphinx`, off by default, to let eligible requests start a message thread with a second prompt cache marker even when `CLAUDE_CODE_SESSION_ORIGIN` isn't `claude_ai_chat` or Claude Code is running as a child session.
+  - 🔴 Changed the retry for a `thread_unsupported_request` HTTP 400 that lists `cache_control` to also cover the long-turn cache marker, which is added only with `tengu_buzzing_peacock` (off by default): Claude Code resends without the extra marker, leaves extra thread markers out for the rest of the session, and logs that the API refused `a message thread request`.
+
+[All 6 changes in 2.1.351](releases/2.1.351.md)
+
+---
 
 ### 2.1.350 ◆◆◆◆
 
