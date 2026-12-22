@@ -78,7 +78,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Added reuse of a finished subagent's file-read history when it runs again while the session is still open, so it can edit a file it already read without reading it again if the file hasn't changed. This doesn't apply to teammates, Workflow agents, forked subagents, subagents in Code Mode or sessions without a disk.
   - 🟢 Changed the `Concurrent subagent limit reached` error to tell Claude to wait for one of its own subagents to finish, then retry without asking. It tells Claude not to poll or retry early, not to retry if it started none, and to ask before continuing if you stop all of them. This applies when `tengu_amber_kestrel` is off, its default.
 
-[All 2,364 changes in 2.1.354](releases/2.1.354.md)
+[All 2,363 changes in 2.1.354](releases/2.1.354.md)
 
 ---
 
