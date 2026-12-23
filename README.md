@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 123 releases from 2.1.**111** to 2.1.**354**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 124 releases from 2.1.**111** to 2.1.**354**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -79,6 +79,28 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🟢 Changed the `Concurrent subagent limit reached` error to tell Claude to wait for one of its own subagents to finish, then retry without asking. It tells Claude not to poll or retry early, not to retry if it started none, and to ask before continuing if you stop all of them. This applies when `tengu_amber_kestrel` is off, its default.
 
 [All 2,356 changes in 2.1.354](releases/2.1.354.md)
+
+---
+
+### 2.1.352 ◆◆◆◇
+
+- `/code-review` suggestions and findings
+  - 🔴 Added argument suggestions for the code review command's `--stack`, `--max-findings`, `--fix` and `--comment` flags, plus `--include-nits` and `--include-pre-existing` when those are available, each with a short description such as "Review each branch of the stack".
+  - 🟢 Changed `/code-review` in `claude -p`, Agent SDK and VS Code sessions on a Fable model or Opus 5.5 or later, below `max` effort: by default it now leaves nits and already-existing bugs out of what it shows, unless they're security problems or break a `REVIEW.md` rule, and looks over the change a second time for missed bugs. `--include-nits` or `--include-pre-existing` shows them, and a remote flag can turn this off.
+- Auto mode
+  - 🔴 Added an approval check in auto mode for certain actions after a notification triggered the last reply, with the reason `Last reply came from a notification`.
+  - 🔴 Added a `Waiting for auto mode check…` status on queued tool calls once their auto mode check has been pending for about four seconds, and a dim status for groups of tool calls in the same state.
+  - 🟢 Added a step to auto mode's permission check for some shell commands that match an ask rule outside subagents: it blocks flagged recursive deletes and counts flagged calls, up to 20 per turn. This applies where you can approve a retry after an auto mode block: some Claude Desktop sessions on third-party providers, or sessions with `tengu_memoized_twilight` (off by default). Claude Projects sessions also need `tengu_blissful_kettle` (off by default). The remote flag `bot_protected_tengu_reflective_gadget` is on by default, and the check reports as `auto_mode_delete_under_ask_rule`.
+- Permission prompts and rules
+  - 🔴 Changed some permission prompts that require a person's approval so they don't offer to save a “don't ask again” rule that would allow more than the prompt covers.
+- Usage limits, credits and auto-continue
+  - 🔴 Changed usage-limit messages to move the ` · your … limit resets …` part onto its own line beginning with `Your`.
+  - 🟢 Changed the spend-limit message for eligible personal accounts to point to their own monthly limit and how to raise it when the API offers that option.
+- Colors, diffs and edit results in the terminal
+  - 🔴 Changed the syntax highlighting colors in diffs and file previews to increase contrast, including brighter comments and pink keywords and operators in the dark palette, and darker comments, meta text and blue tokens in the light palette.
+  - 🔴 Changed the syntax highlighting on added lines in diffs to use stronger colors: brighter ones in dark themes on truecolor terminals, and darker ones in the light colorblind-friendly theme.
+
+[All 2,557 changes in 2.1.352](releases/2.1.352.md)
 
 ---
 
