@@ -24,7 +24,7 @@ Tracking machinery is still a work in progress, so consistent full evaluation of
 
 | Icon | Status                                   | Description                                                                                          |
 | ---- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| ◆◆◆◆ | **Complete**                           | We identified 100% of the changes                                                                     |
+| ◆◆◆◆ | **Complete**                           | We reviewed 100% of the changes                                                                       |
 | ◆◆◆◇ | **Complete barring a few assumptions** | We identified everything but have a few assumptions we haven't finished checking                      |
 | ◆◆◇◇ | **Most**                               | We identified _most_ (_potentially_ all) but aren't sure about the entire release                     |
 | ◆◇◇◇ | **Highlights**                         | We only identified some of the changes (usually because the release is very large and full of churn). |
@@ -43,7 +43,7 @@ Naturally, we include entries that are also in the official changelog; therefore
 
 ## Caveats
 
-1. Just because a change is shipped **doesn't necessarily mean anyone can use it** because new features are often _gated_; that is, unavailable to most public users.
+1. **Many changes are off by default.** Anthropic often ships features switched off and turns them on later, so you may not have everything listed here.
 
 2. Anthropic can alter Claude Code's behavior without code changes by dynamically enabling feature flags in the [GrowthBook](https://www.growthbook.io) console.
 
