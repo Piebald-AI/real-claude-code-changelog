@@ -64,6 +64,10 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 ### 2.1.354 ◆◆◆◆
 
+- Claude Opus 5.6 and Claude Sonnet 5.6
+  - 🔴 Left the ask-first sentence out of the default Claude Code prompt for Opus 5.6 and Sonnet 5.6 on Anthropic's API: Opus and Sonnet 5.5 are told to confirm before hard-to-reverse or outward-facing actions unless they have standing approval for the action or are explicitly told to proceed without asking; Anthropic can still turn the sentence on or off per model.
+  - 🟢 Added Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`), each with a 1M-token context window, 128,000 max output tokens, `medium` default effort and an October 2026 knowledge cutoff, priced like Opus 5.5 ($4/$20 per million input/output tokens) and Sonnet 5.5 ($2/$10). On Enterprise plans they're off until an admin turns them on, a Claude apps gateway refuses them until an admin lists them, and Amazon Bedrock Mantle doesn't have them yet. The model catalog lists those 5.5 models as third-party fallbacks, though some providers pick a different model; Vertex AI regions can be set with `VERTEX_REGION_CLAUDE_5_6_OPUS` and `VERTEX_REGION_CLAUDE_5_6_SONNET`.
+  - 🟢 Changed which saved settings apply after the move to Opus 5.6 or Sonnet 5.6: an effort level or auto-compact window saved for Opus 5.5 or Sonnet 5.5 doesn't carry over, so set it again for the new model with `/effort` or `/autocompact`.
 - Model aliases, defaults and fallbacks
   - 🔴 Changed the fallback models for `claude-opus-5-6` and `claude-sonnet-5-6` when a safety check stops their response: each now has its own built-in list instead of a general one, so depending on the check, Opus 5.6 falls back to Opus 5.5, Opus 5 or Opus 4.8, and Sonnet 5.6 to Sonnet 5.5 or Sonnet 5; the Sonnet one applies only where your provider offers that model.
   - 🔴 Fixed the `opus[1m]` alias being able to resolve to a model name with a repeated `[1m]` suffix when the substituted model already ended in one.
@@ -73,12 +77,8 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Changed fast mode on the Anthropic API to switch you from a model without fast mode to `claude-opus-5-5` instead of `opus` when `opus` is Claude Opus 5.6 and that model doesn't offer fast mode.
   - 🟢 Added a startup model switch behind `tengu_tidal_juniper` (on by default) for eligible local foreground sessions on the Anthropic API that would start on Opus 5.6 through the default model or a saved `opus` setting: when Fast mode is enabled and available but Opus 5.6 can't run fast, Claude Code starts them on Opus 5.5 instead, unless you've saved a preference for Opus 5.6 over Fast mode.
   - 🟢 Added a startup notice for local sessions, `Staying on <model> for fast mode · /model to try <model>`, shown up to three times when fast mode keeps the startup model; showing it logs `fast_mode_kept_notice`.
-  - 🟢 Changed Claude Code on the Anthropic API to remember when you picked Opus 5.6 with Fast mode on even though it couldn't run fast: it then stops keeping your startup model on Opus 5.5 for Fast mode until your next Fast mode choice.
-- Subagents
-  - 🔴 Added reuse of a finished subagent's file-read history when it runs again while the session is still open, so it can edit a file it already read without reading it again if the file hasn't changed. This doesn't apply to teammates, Workflow agents, forked subagents, subagents in Code Mode or sessions without a disk.
-  - 🟢 Changed the `Concurrent subagent limit reached` error to tell Claude to wait for one of its own subagents to finish, then retry without asking. It tells Claude not to poll or retry early, not to retry if it started none, and to ask before continuing if you stop all of them. This applies when `tengu_amber_kestrel` is off, its default.
 
-[All 2,356 changes in 2.1.354](releases/2.1.354.md)
+[All 2,363 changes in 2.1.354](releases/2.1.354.md)
 
 ---
 
