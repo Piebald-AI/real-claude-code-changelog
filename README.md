@@ -82,7 +82,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 ---
 
-### 2.1.352 ◆◆◆◇
+### 2.1.352 ◆◆◆◆
 
 - `/code-review` suggestions and findings
   - 🔴 Added argument suggestions for the code review command's `--stack`, `--max-findings`, `--fix` and `--comment` flags, plus `--include-nits` and `--include-pre-existing` when those are available, each with a short description such as "Review each branch of the stack".
@@ -100,7 +100,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Changed the syntax highlighting colors in diffs and file previews to increase contrast, including brighter comments and pink keywords and operators in the dark palette, and darker comments, meta text and blue tokens in the light palette.
   - 🔴 Changed the syntax highlighting on added lines in diffs to use stronger colors: brighter ones in dark themes on truecolor terminals, and darker ones in the light colorblind-friendly theme.
 
-[All 2,554 changes in 2.1.352](releases/2.1.352.md)
+[All 2,556 changes in 2.1.352](releases/2.1.352.md)
 
 ---
 
