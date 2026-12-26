@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 124 releases from 2.1.**111** to 2.1.**354**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 125 releases from 2.1.**111** to 2.1.**354**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -79,6 +79,25 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🟢 Added a startup notice for local sessions, `Staying on <model> for fast mode · /model to try <model>`, shown up to three times when fast mode keeps the startup model; showing it logs `fast_mode_kept_notice`.
 
 [All 2,328 changes in 2.1.354](releases/2.1.354.md)
+
+---
+
+### 2.1.353 ◆◆◆◆
+
+- 🔴 Removed the sandbox's narrower network rules on Linux and Windows. In 2.1.352, a rule for one path, for reads or writes only, or for asking first worked on every platform. 2.1.353 ignores the old `sandbox.network` lists (`allowRead`, `allowWrite`, `askRead`, `askWrite`, `denyRead` and `denyWrite`) everywhere, with a warning that they were renamed. From the new `allow`, `ask` and `deny` lists, Linux and Windows count only a `deny` for a whole domain and drop every other entry. A site in `allowedDomains` that you had limited that way is then fully open to sandboxed commands, and only the debug log and the settings' help text say so. To keep it closed there, deny the whole domain or take it out of `allowedDomains`. On macOS, such rules still work once you move them to the new lists.
+- Sandbox setting renames
+  - 🔴 Changed `sandbox.network.appliesTo` to `sandbox.network.covers` and removed `sandbox.network.default`; the old names are now ignored, so on macOS `appliesTo: "everything"` no longer holds web requests to the allowed domains, or turns the sandbox on, until you rename it.
+  - 🔴 Changed the `sandbox.default` setting (`"deny"` or `"allow"`) to `sandbox.limits`, where `"all"` is the full sandbox and the default, and `"network"` (macOS only) limits what commands can reach on the network. Network-only limits leave files open apart from deny rules unless another setting keeps the file sandbox on. Where there are managed settings, `--settings` and your user settings can't set `"network"`; otherwise it's read from `--settings` or your user settings. A project's settings count only where they turn on the macOS network sandbox themselves. `sandbox.default` does nothing now.
+  - 🔴 Added settings warnings under `sandbox.` for renamed keys ("This was renamed and does nothing now. Use sandbox.<name>.") and for anything in the new `filesystem.allow` list that can't be read, or a `network.allow` that isn't a list ("Something here can't be read, so it opens nothing.").
+- Advisor deprecation
+  - 🔴 Added a turn-off date for the advisor tool: `2027-01-20T18:00:00Z` on Claude Platform on AWS and on Google Cloud (`anthropicAws` and `anthropicGoogleCloud`), and the `disableAt` value of the `tengu_sage_compass2` flag elsewhere, where there's no date by default.
+  - 🔴 Added a notice, "Advisor is deprecated and turns off on" followed by the month and day in UTC, shown in `/advisor`, and as a notification once you've picked an advisor model, while the advisor is available, has a turn-off date, and neither `CLAUDE_CODE_ENABLE_EXPERIMENTAL_ADVISOR_TOOL` nor `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is set.
+  - 🔴 Added the `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` environment variable, which keeps the advisor tool available past its turn-off date in sessions that otherwise support it, unless `CLAUDE_CODE_DISABLE_ADVISOR_TOOL` is set. The notice then says it's deprecated and "counts toward usage limits" or "adds to your API costs".
+- 🔴 Changed slash-command input so that text that looks like a path, such as `/name` when that file or folder exists, no longer runs a skill or command of the same name that declares hooks and comes from a `.claude` folder you haven't trusted, unless you've picked it from the suggestions in that session.
+- 🔴 Added support on macOS for a project to turn on the network sandbox itself: when its settings set `sandbox.enabled` to `true` and `sandbox.network.covers` to `"everything"`, and your own or managed settings don't rule it out, its network rules apply when you start in a trusted folder or partway through a session once you trust the folder.
+- 🔴 Added a note for Claude after a shell command that the macOS sandbox likely blocked, which says what was blocked (such as a network host, a local port, a Docker or database socket, or an SSH agent) and, where one fits, which sandbox setting the user could change, and tells Claude not to change it unless asked. Built-in guidance also says what to try and what a setting would open up. It's behind `tengu_amber_signpost`, on by default, and only appears when `sandbox.network.covers` is `"everything"` and commands are allowed to run outside the sandbox.
+
+[All 3,310 changes in 2.1.353](releases/2.1.353.md)
 
 ---
 
