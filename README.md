@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 125 releases from 2.1.**111** to 2.1.**354**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 126 releases from 2.1.**111** to 2.1.**355**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,14 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.355 ◆◆◆◆
+
+- 🔴 Changed what happens when safeguards flag a message as `frontier_llm` or `cyber`: Claude Code can now switch to a fallback model, or offer one, right away instead of first trying the same model once more.
+
+[1 change in 2.1.355](releases/2.1.355.md)
+
+---
 
 ### 2.1.354 ◆◆◆◆
 
