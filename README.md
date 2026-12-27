@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 127 releases from 2.1.**111** to 2.1.**356**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 128 releases from 2.1.**111** to 2.1.**357**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,21 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.357 ◆◆◆◆
+
+- Known-malware-source blocking
+  - 🔴 Added a known-malware-source check for Bash and PowerShell commands that looks at the working folder and skill paths, including `.claude/skills` and `.agents/skills`, and stops matching commands with an explanation.
+  - 🔴 Added a check that stops an installed skill from running and explains how to uninstall it when the source recorded in `skills-lock.json` or `.skill-lock.json` matches a known malware source.
+  - 🔴 Added a check that blocks an installed plugin if either the plugin or its marketplace comes from a known malware source.
+  - 🔴 Added a known-malware-source check when loading a skill folder as a plugin, so Claude Code refuses to load a matching plugin and explains why.
+  - 🔴 Added blocked-source detection for clones that contain a shell command's working folder or a skill's folder, which compares Git remote addresses in `.git/config` with the blocked list and tells you to `Quit Claude Code` and delete the matching folder.
+  - 🔴 Added instructions for removing plugins blocked for coming from a known malware source, using `claude plugin uninstall <plugin>` (with `--scope project` or `--scope local` when needed) or the `/plugin` menu.
+  - 🔴 Added support for matching HTTPS and SSH addresses for the same repository when Claude Code checks the source of a skill or plugin.
+
+[All 10 changes in 2.1.357](releases/2.1.357.md)
+
+---
 
 ### 2.1.356 ◆◆◆◆
 
