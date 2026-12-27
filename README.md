@@ -86,7 +86,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🟢 Added a startup model switch behind `tengu_tidal_juniper` (on by default) for eligible local foreground sessions on the Anthropic API that would start on Opus 5.6 through the default model or a saved `opus` setting: when Fast mode is enabled and available but Opus 5.6 can't run fast, Claude Code starts them on Opus 5.5 instead, unless you've saved a preference for Opus 5.6 over Fast mode.
   - 🟢 Added a startup notice for local sessions, `Staying on <model> for fast mode · /model to try <model>`, shown up to three times when fast mode keeps the startup model; showing it logs `fast_mode_kept_notice`.
 
-[All 2,328 changes in 2.1.354](releases/2.1.354.md)
+[All 2,325 changes in 2.1.354](releases/2.1.354.md)
 
 ---
 
@@ -127,7 +127,7 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Changed the syntax highlighting colors in diffs and file previews to increase contrast, including brighter comments and pink keywords and operators in the dark palette, and darker comments, meta text and blue tokens in the light palette.
   - 🔴 Changed the syntax highlighting on added lines in diffs to use stronger colors: brighter ones in dark themes on truecolor terminals, and darker ones in the light colorblind-friendly theme.
 
-[All 2,556 changes in 2.1.352](releases/2.1.352.md)
+[All 2,555 changes in 2.1.352](releases/2.1.352.md)
 
 ---
 
