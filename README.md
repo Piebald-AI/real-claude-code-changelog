@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 128 releases from 2.1.**111** to 2.1.**357**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 129 releases from 2.1.**111** to 2.1.**358**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,25 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.358 ◆◆◆◆
+
+- Windows: Git Bash `rm` review and protections
+  - 🔴 Added Git Bash support to the `rm` guard so it recognizes Windows drive letters and backslashes when checking paths; this covers only commands that auto mode reviews because an `rm` target isn't clear from the text.
+  - 🔴 Added Git Bash protections to the `rm` guard for the drives, items at the top of a drive or of `/home`, and top-level folders such as Git's own `/usr`; they cover only commands that auto mode reviews because an `rm` target isn't clear from the text, such as `cd build && rm -rf *`.
+  - 🔴 Added `AppData\Roaming`, `AppData\Local` and the temp folder to the `rm` guard's full protected-folder list on Windows; the list is used only for commands that auto mode reviews because an `rm` target isn't clear from the text.
+  - 🔴 Added Git Bash `rm` guard checks for network paths and links that lead to them, with the explanation `a path that can't be placed, such as a network path or one that starts with a backslash`; they cover only commands that auto mode reviews because an `rm` target isn't clear from the text.
+  - 🔴 Added Git Bash `rm` guard checks for when it can't verify the current folder or can't find a protected folder with a non-ASCII name; they cover only commands that auto mode reviews because an `rm` target isn't clear from the text.
+  - 🔴 Fixed the `rm` guard removing a command line's starting folder from its protection list when it can't find that folder.
+  - 🔴 Added Git Bash protection for the `rm` guard's own script and folder, even when the paths are spelled differently; it covers only commands that auto mode reviews because an `rm` target isn't clear from the text.
+  - 🟢 Extended automatic review to Windows for Git Bash prompts about an `rm` whose target isn't clear from the text, such as `cd build && rm -rf *`, in auto mode and in plan mode when auto mode is active and bypass permissions isn't available, keeping the original prompt in restricted mode, with `CLAUDE_CODE_SHELL_PREFIX` set, or when relevant ask or deny rules apply.
+- File-removal permission review
+  - 🔴 Expanded the command-text checks that keep the original file-removal prompt, instead of automatic review, in auto mode and plan mode with auto checks; they now recognize more Windows command forms, including PowerShell and `cmd`, and more commands run through wrappers.
+  - 🔴 Changed auto mode and plan mode with auto checks on macOS and Linux to keep the original file-removal prompt in restricted sessions, including ones started with `--restricted`.
+
+[All 21 changes in 2.1.358](releases/2.1.358.md)
+
+---
 
 ### 2.1.357 ◆◆◆◆
 
