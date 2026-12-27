@@ -14,7 +14,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 126 releases from 2.1.**111** to 2.1.**355**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 127 releases from 2.1.**111** to 2.1.**356**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -61,6 +61,19 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - The tools we develop to produce this changelog are closed source for the time being.
 
 # Changelog
+
+### 2.1.356 ◆◆◆◆
+
+- Server-configured effort slider command
+  - 🔴 Added a server-configured effort slider command for interactive sessions that opens on the current effort when it's among the available choices, accepts a choice by label, shows the selected choice's description and note, and lets you `save`, `use this session only`, or press `e` to `open /effort`; when Claude Code locks effort for the current model, the command reports the lock instead of opening the slider.
+  - 🔴 Set the new interactive effort slider's name, menu description, and effort choices from the server, with `/majestic-gadget` and `Choose` as its built-in name and description.
+  - 🔴 Added the interactive effort slider to the slash-command list when its server-provided definition is available, refreshing the list if the command is missing when commands are set up or new definitions arrive.
+  - 🔴 Changed the `Change effort level?` question to return to the effort slider on cancel when it came from a choice in the slider, instead of showing `Kept effort level as …`; `/effort` opened from the slider returns there on cancel too.
+  - 🔴 Added a reply starting with `Usage: /` for unknown effort-slider arguments and `This command isn't available now. Try /effort.` if the server's command definition goes missing or becomes invalid just as the command starts.
+
+[All 9 changes in 2.1.356](releases/2.1.356.md)
+
+---
 
 ### 2.1.355 ◆◆◆◆
 
