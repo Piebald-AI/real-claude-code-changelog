@@ -1,5 +1,3 @@
-
-
 # Real Claude Code Changelog
 
 Claude Code's release notes only describe what Anthropic chooses to announce, not everything they actually change. Bug fixes sometimes ship in one version but get announced in another, and even significant features can go unmentioned entirely.
@@ -64,6 +62,8 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 
 ### 2.1.358 ◆◆◆◆
 
+:point_right: **[All 21 changes in 2.1.358](releases/2.1.358.md)** (19 🔴, 2 🟢)
+
 - Windows: Git Bash `rm` review and protections
   - 🔴 Added Git Bash support to the `rm` guard so it recognizes Windows drive letters and backslashes when checking paths; this covers only commands that auto mode reviews because an `rm` target isn't clear from the text.
   - 🔴 Added Git Bash protections to the `rm` guard for the drives, items at the top of a drive or of `/home`, and top-level folders such as Git's own `/usr`; they cover only commands that auto mode reviews because an `rm` target isn't clear from the text, such as `cd build && rm -rf *`.
@@ -77,11 +77,13 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Expanded the command-text checks that keep the original file-removal prompt, instead of automatic review, in auto mode and plan mode with auto checks; they now recognize more Windows command forms, including PowerShell and `cmd`, and more commands run through wrappers.
   - 🔴 Changed auto mode and plan mode with auto checks on macOS and Linux to keep the original file-removal prompt in restricted sessions, including ones started with `--restricted`.
 
-[All 21 changes in 2.1.358](releases/2.1.358.md)
+**[…and 11 more](releases/2.1.358.md)**
 
 ---
 
 ### 2.1.357 ◆◆◆◆
+
+:point_right: **[All 10 changes in 2.1.357](releases/2.1.357.md)** (10 🔴)
 
 - Known-malware-source blocking
   - 🔴 Added a known-malware-source check for Bash and PowerShell commands that looks at the working folder and skill paths, including `.claude/skills` and `.agents/skills`, and stops matching commands with an explanation.
@@ -92,11 +94,13 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Added instructions for removing plugins blocked for coming from a known malware source, using `claude plugin uninstall <plugin>` (with `--scope project` or `--scope local` when needed) or the `/plugin` menu.
   - 🔴 Added support for matching HTTPS and SSH addresses for the same repository when Claude Code checks the source of a skill or plugin.
 
-[All 10 changes in 2.1.357](releases/2.1.357.md)
+**[…and 3 more](releases/2.1.357.md)**
 
 ---
 
 ### 2.1.356 ◆◆◆◆
+
+:point_right: **[All 9 changes in 2.1.356](releases/2.1.356.md)** (9 🔴)
 
 - Server-configured effort slider command
   - 🔴 Added a server-configured effort slider command for interactive sessions that opens on the current effort when it's among the available choices, accepts a choice by label, shows the selected choice's description and note, and lets you `save`, `use this session only`, or press `e` to `open /effort`; when Claude Code locks effort for the current model, the command reports the lock instead of opening the slider.
@@ -105,19 +109,21 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Changed the `Change effort level?` question to return to the effort slider on cancel when it came from a choice in the slider, instead of showing `Kept effort level as …`; `/effort` opened from the slider returns there on cancel too.
   - 🔴 Added a reply starting with `Usage: /` for unknown effort-slider arguments and `This command isn't available now. Try /effort.` if the server's command definition goes missing or becomes invalid just as the command starts.
 
-[All 9 changes in 2.1.356](releases/2.1.356.md)
+**[…and 4 more](releases/2.1.356.md)**
 
 ---
 
 ### 2.1.355 ◆◆◆◆
 
-- 🔴 Changed what happens when safeguards flag a message as `frontier_llm` or `cyber`: Claude Code can now switch to a fallback model, or offer one, right away instead of first trying the same model once more.
+:point_right: **[1 change in 2.1.355](releases/2.1.355.md)** (1 🔴)
 
-[1 change in 2.1.355](releases/2.1.355.md)
+- 🔴 Changed what happens when safeguards flag a message as `frontier_llm` or `cyber`: Claude Code can now switch to a fallback model, or offer one, right away instead of first trying the same model once more.
 
 ---
 
 ### 2.1.354 ◆◆◆◆
+
+:point_right: **[All 2,325 changes in 2.1.354](releases/2.1.354.md)** (1,958 🔴, 1 🟡, 366 🟢)
 
 - Claude Opus 5.6 and Claude Sonnet 5.6
   - 🔴 Left the ask-first sentence out of the default Claude Code prompt for Opus 5.6 and Sonnet 5.6 on Anthropic's API: Opus and Sonnet 5.5 are told to confirm before hard-to-reverse or outward-facing actions unless they have standing approval for the action or are explicitly told to proceed without asking; Anthropic can still turn the sentence on or off per model.
@@ -133,11 +139,13 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🟢 Added a startup model switch behind `tengu_tidal_juniper` (on by default) for eligible local foreground sessions on the Anthropic API that would start on Opus 5.6 through the default model or a saved `opus` setting: when Fast mode is enabled and available but Opus 5.6 can't run fast, Claude Code starts them on Opus 5.5 instead, unless you've saved a preference for Opus 5.6 over Fast mode.
   - 🟢 Added a startup notice for local sessions, `Staying on <model> for fast mode · /model to try <model>`, shown up to three times when fast mode keeps the startup model; showing it logs `fast_mode_kept_notice`.
 
-[All 2,325 changes in 2.1.354](releases/2.1.354.md)
+**[…and 2,315 more](releases/2.1.354.md)**
 
 ---
 
 ### 2.1.353 ◆◆◆◆
+
+:point_right: **[All 3,310 changes in 2.1.353](releases/2.1.353.md)** (3,011 🔴, 1 🟡, 298 🟢)
 
 - 🔴 Removed the sandbox's narrower network rules on Linux and Windows. In 2.1.352, a rule for one path, for reads or writes only, or for asking first worked on every platform. 2.1.353 ignores the old `sandbox.network` lists (`allowRead`, `allowWrite`, `askRead`, `askWrite`, `denyRead` and `denyWrite`) everywhere, with a warning that they were renamed. From the new `allow`, `ask` and `deny` lists, Linux and Windows count only a `deny` for a whole domain and drop every other entry. A site in `allowedDomains` that you had limited that way is then fully open to sandboxed commands, and only the debug log and the settings' help text say so. To keep it closed there, deny the whole domain or take it out of `allowedDomains`. On macOS, such rules still work once you move them to the new lists.
 - Sandbox setting renames
@@ -152,11 +160,13 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 - 🔴 Added support on macOS for a project to turn on the network sandbox itself: when its settings set `sandbox.enabled` to `true` and `sandbox.network.covers` to `"everything"`, and your own or managed settings don't rule it out, its network rules apply when you start in a trusted folder or partway through a session once you trust the folder.
 - 🔴 Added a note for Claude after a shell command that the macOS sandbox likely blocked, which says what was blocked (such as a network host, a local port, a Docker or database socket, or an SSH agent) and, where one fits, which sandbox setting the user could change, and tells Claude not to change it unless asked. Built-in guidance also says what to try and what a setting would open up. It's behind `tengu_amber_signpost`, on by default, and only appears when `sandbox.network.covers` is `"everything"` and commands are allowed to run outside the sandbox.
 
-[All 3,310 changes in 2.1.353](releases/2.1.353.md)
+**[…and 3,300 more](releases/2.1.353.md)**
 
 ---
 
 ### 2.1.352 ◆◆◆◆
+
+:point_right: **[All 2,555 changes in 2.1.352](releases/2.1.352.md)** (2,286 🔴, 29 🟡, 240 🟢)
 
 - `/code-review` suggestions and findings
   - 🔴 Added argument suggestions for the code review command's `--stack`, `--max-findings`, `--fix` and `--comment` flags, plus `--include-nits` and `--include-pre-existing` when those are available, each with a short description such as "Review each branch of the stack".
@@ -174,11 +184,13 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Changed the syntax highlighting colors in diffs and file previews to increase contrast, including brighter comments and pink keywords and operators in the dark palette, and darker comments, meta text and blue tokens in the light palette.
   - 🔴 Changed the syntax highlighting on added lines in diffs to use stronger colors: brighter ones in dark themes on truecolor terminals, and darker ones in the light colorblind-friendly theme.
 
-[All 2,555 changes in 2.1.352](releases/2.1.352.md)
+**[…and 2,545 more](releases/2.1.352.md)**
 
 ---
 
 ### 2.1.351 ◆◆◆◆
+
+:point_right: **[All 6 changes in 2.1.351](releases/2.1.351.md)** (6 🔴)
 
 - 🔴 Changed where Claude Code puts the prompt cache marker when tools change mid-conversation: it now passes over an inline `tool_addition` that only repeats the `description` and `input_schema` of the tool already in effect (after earlier definitions and removals) to mark an earlier block in the same update when there's one it can use.
 - Second prompt cache marker in message-thread requests
@@ -186,19 +198,21 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
   - 🔴 Added `tengu_dreamy_sphinx`, off by default, to let eligible requests start a message thread with a second prompt cache marker even when `CLAUDE_CODE_SESSION_ORIGIN` isn't `claude_ai_chat` or Claude Code is running as a child session.
   - 🔴 Changed the retry for a `thread_unsupported_request` HTTP 400 that lists `cache_control` to also cover the long-turn cache marker, which is added only with `tengu_buzzing_peacock` (off by default): Claude Code resends without the extra marker, leaves extra thread markers out for the rest of the session, and logs that the API refused `a message thread request`.
 
-[All 6 changes in 2.1.351](releases/2.1.351.md)
+**[…and 2 more](releases/2.1.351.md)**
 
 ---
 
 ### 2.1.350 ◆◆◆◆
 
-- 🔴 Changed the Tool Search compliance check for HIPAA-marked hosted sessions to recognize Cowork cloud launches (`remote_cowork` and `remote_cowork_trigger`) and explicitly check `remote_trigger` launches whose origin isn't `claude_ai_chat`. Self-hosted workers are still excluded, and the existing `CCR_SESSION_PROFILE` exclusion now applies before any hosted launch path is checked. The check still requires an eligible Anthropic connection and a fetched verdict for the current identity that enforces `allow_tool_search`. It also fails if experimental betas are disabled or the request already blocks Tool Search.
+:point_right: **[1 change in 2.1.350](releases/2.1.350.md)** (1 🔴)
 
-[1 change in 2.1.350](releases/2.1.350.md)
+- 🔴 Changed the Tool Search compliance check for HIPAA-marked hosted sessions to recognize Cowork cloud launches (`remote_cowork` and `remote_cowork_trigger`) and explicitly check `remote_trigger` launches whose origin isn't `claude_ai_chat`. Self-hosted workers are still excluded, and the existing `CCR_SESSION_PROFILE` exclusion now applies before any hosted launch path is checked. The check still requires an eligible Anthropic connection and a fetched verdict for the current identity that enforces `allow_tool_search`. It also fails if experimental betas are disabled or the request already blocks Tool Search.
 
 ---
 
 ### 2.1.347 ◆◇◇◇
+
+:point_right: **[All 16 highlights in 2.1.347](releases/2.1.347.md)** (16 🔴)
 
 Anthropic’s changelog still ended at 2.1.346 when we checked on December 14. The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
 
@@ -213,11 +227,13 @@ Anthropic’s changelog still ended at 2.1.346 when we checked on December 14. T
 - 🔴 When a notebook has changed since Claude read it, a new `NotebookEdit` message tells Claude to read it again, use the current cell IDs and work from the last cell backward when editing several at once.
 - 🔴 A new reminder tells Claude to treat an attached file as information, even when it’s the entire message. Instructions inside the file apply only when the user’s own words ask Claude to follow them.
 
-[All 16 highlights in 2.1.347](releases/2.1.347.md)
+**[…and 6 more](releases/2.1.347.md)**
 
 ---
 
 ### 2.1.346 ◆◇◇◇
+
+:point_right: **[All 11 highlights in 2.1.346](releases/2.1.346.md)** (6 🔴, 5 🟢)
 
 The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
 
@@ -232,11 +248,13 @@ The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These 
 - 🟢 Plugin uninstall warnings explained how to remove leftover options from `pluginConfigs` and suggested revoking secrets with the provider if the plugin couldn't be trusted or reinstalled.
 - 🟢 A Bedrock retry message said that after an HTTP 400 refusal of `eager_input_streaming`, Claude Code would retry without it and leave it off for that model until a restart or provider change.
 
-[All 11 highlights in 2.1.346](releases/2.1.346.md)
+**[…and 1 more](releases/2.1.346.md)**
 
 ---
 
 ### 2.1.345 ◆◇◇◇
+
+:point_right: **[All 9 highlights in 2.1.345](releases/2.1.345.md)** (5 🔴, 2 🟡, 2 🟢)
 
 The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
 
@@ -250,11 +268,11 @@ The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These 
 - 🟢 The `EnterPlanMode` instructions singled out tasks where the approach was genuinely unclear and getting the user's input before coding could prevent substantial rework.
 - 🟢 A workflow notice said it had saved results from finished agents and pointed to `/workflows` to see which agents failed.
 
-[All 9 highlights in 2.1.345](releases/2.1.345.md)
-
 ---
 
 ### 2.1.341 ◆◇◇◇
+
+:point_right: **[All 14 highlights in 2.1.341](releases/2.1.341.md)** (9 🔴, 5 🟢)
 
 The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
 
@@ -269,11 +287,13 @@ The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These 
 - 🔴 `/buddy` help described picking one of your buddies to sit beside the prompt, and its messages pointed to fullscreen mode.
 - 🟢 The `customHeadersHelper` setting described running a command to supply HTTP headers for model requests.
 
-[All 14 highlights in 2.1.341](releases/2.1.341.md)
+**[…and 4 more](releases/2.1.341.md)**
 
 ---
 
 ### 2.1.340 ◆◇◇◇
+
+:point_right: **[All 16 highlights in 2.1.340](releases/2.1.340.md)** (8 🔴, 1 🟡, 7 🟢)
 
 The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
 
@@ -288,11 +308,13 @@ The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These 
 - 🟡 (2.1.323) Feedback messages distinguished a full report that timed out from one that was too large, alongside a notice for reports sent without the transcript.
 - 🟢 The effort display gained a message attributing its fixed value to the organization, alongside a description of the managed `lockedEffortLevel` setting.
 
-[All 16 highlights in 2.1.340](releases/2.1.340.md)
+**[…and 6 more](releases/2.1.340.md)**
 
 ---
 
 ### 2.1.339 ◆◇◇◇
+
+:point_right: **[All 12 highlights in 2.1.339](releases/2.1.339.md)** (8 🔴, 4 🟢)
 
 The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
 
@@ -307,11 +329,13 @@ The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These 
 - 🟢 The terminal added Remote Control prompts titled “Turn on Remote Control?” and “Keep Remote Control on?”, with buttons to change the setting or leave it as it is.
 - 🟢 The terminal added “Send or clear your message to answer” to the waiting prompt for questions and permissions. The unsent-message notice now says “to answer it” instead of “to see it.”
 
-[All 12 highlights in 2.1.339](releases/2.1.339.md)
+**[…and 2 more](releases/2.1.339.md)**
 
 ---
 
 ### 2.1.337 ◆◆◆◆
+
+:point_right: **[All 1,781 changes in 2.1.337](releases/2.1.337.md)** (1,574 🔴, 207 🟢)
 
 Correction: We previously attributed this change to event filters. The seven-entry cutoff applies when the structured output checker infers types from a JSON Schema `type` array.
 
@@ -326,11 +350,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Fixed file mentions so an attachment isn't sent with stale bytes when a prompt or turn-start hook rewrites the file after it's first read.
 - 🔴 Added on-demand loading of older tool results from disk when their expanded rows come into view in a fullscreen transcript, for results the session had already saved and dropped from memory.
 
-[All 1,781 changes in 2.1.337](releases/2.1.337.md)
+**[…and 1,771 more](releases/2.1.337.md)**
 
 ---
 
 ### 2.1.336 ◆◆◆◆
+
+:point_right: **[All 1,451 changes in 2.1.336](releases/2.1.336.md)** (1,290 🔴, 161 🟢)
 
 - 🔴 Added a December 17 startup notice for eligible Sonnet 4.6 sessions and a follow-up for up to 90 days after that date when the saved default moves to Sonnet 5.5, each with a `/model` shortcut; the first notice and the migration use `tengu_iterative_dusk`, which ships off.
 - 🔴 Changed rewind and dropped-turn resume to leave synthetic continuation text out of the editable prompt.
@@ -345,11 +371,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - Worktree sessions
   - 🔴 Added a warning when Git took too long to count the uncommitted files in a worktree you're exiting.
 
-[All 1,451 changes in 2.1.336](releases/2.1.336.md)
+**[…and 1,441 more](releases/2.1.336.md)**
 
 ---
 
 ### 2.1.335 ◆◆◆◆
+
+:point_right: **[All 1,154 changes in 2.1.335](releases/2.1.335.md)** (1,013 🔴, 1 🟡, 140 🟢)
 
 - User config file reads and warnings
   - 🔴 Added a warning when Claude Code can't read its user config because the file's owner-read permission is off, saying the run uses default settings and won't save changes to the file, with a `chmod u+rw` command to fix it.
@@ -366,11 +394,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - MCP OAuth tokens and retries
   - 🔴 Changed MCP OAuth to retry an eligible authentication failure with a newer token when one can be found or refreshed.
 
-[All 1,154 changes in 2.1.335](releases/2.1.335.md)
+**[…and 1,144 more](releases/2.1.335.md)**
 
 ---
 
 ### 2.1.334 ◆◆◆◆
+
+:point_right: **[All 1,426 changes in 2.1.334](releases/2.1.334.md)** (1,222 🔴, 1 🟡, 203 🟢)
 
 - Auto-compact window
   - 🔴 Changed the auto-compact rollout dialog and notices to be remembered for each signed-in account, or for the device when there's no account, so they don't come back after you've seen or answered them.
@@ -385,11 +415,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
   - 🔴 Fixed quoted `@`-mention completion replacing unrelated text after the cursor when the mention's closing quote is missing.
   - 🟢 Fixed pasting text while a keyboard shortcut is waiting for its next key, so the paste cancels the shortcut instead of disappearing.
 
-[All 1,426 changes in 2.1.334](releases/2.1.334.md)
+**[…and 1,416 more](releases/2.1.334.md)**
 
 ---
 
 ### 2.1.333 ◆◆◆◇
+
+:point_right: **[All 3,400 changes in 2.1.333](releases/2.1.333.md)** (2,926 🔴, 474 🟢)
 
 - Project instructions and skills
   - 🔴 Changed `CLAUDE.md` loading to include project instructions from added folders you've already trusted without `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD`; setting that variable to a false value turns this off.
@@ -408,11 +440,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - Local code review
   - 🔴 Changed local `/code-review` to verify the diff from the whole repository even when launched in a subdirectory, and tightened the revision expressions it accepts for that check.
 
-[All 3,400 changes in 2.1.333](releases/2.1.333.md)
+**[…and 3,390 more](releases/2.1.333.md)**
 
 ---
 
 ### 2.1.332 ◆◆◆◆
+
+:point_right: **[All 1,948 changes in 2.1.332](releases/2.1.332.md)** (1,804 🔴, 144 🟢)
 
 - Feedback and usage
   - 🔴 Changed `/context`'s MCP attachment estimates to use the current session and permission context when deciding which server instructions apply.
@@ -427,11 +461,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
   - 🔴 Sped up word navigation and editing in long terminal inputs by reusing wrapped text measurements and checking nearby text before breaking the whole input into words or characters.
   - 🔴 Changed `/terminal-setup` for Zed to print a copyable Shift+Enter binding even if the linked keymap is missing, while still leaving symbolic links alone.
 
-[All 1,948 changes in 2.1.332](releases/2.1.332.md)
+**[…and 1,938 more](releases/2.1.332.md)**
 
 ---
 
 ### 2.1.331 ◆◆◆◆
+
+:point_right: **[All 2,340 changes in 2.1.331](releases/2.1.331.md)** (2,242 🔴, 98 🟢)
 
 - Rewind and file backups
   - 🔴 Fixed `/rewind` reporting success for a missing file when its backup is missing too, and updated the failure message when nothing could be restored.
@@ -447,11 +483,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
   - 🔴 Added a warning with a `/cd` hint when a resumed conversation stays in the current folder instead of returning to its recorded folder; worktree sessions and conversations with a saved project path skip the warning.
   - 🔴 Changed `/resume` to treat inferred worktree folders as hints and check them against the saved working directory when `bot_protected_tengu_golden_cook` is on (on by default).
 
-[All 2,340 changes in 2.1.331](releases/2.1.331.md)
+**[…and 2,330 more](releases/2.1.331.md)**
 
 ---
 
 ### 2.1.330 ◆◆◆◆
+
+:point_right: **[All 1,686 changes in 2.1.330](releases/2.1.330.md)** (1,531 🔴, 155 🟢)
 
 - Compaction
   - 🔴 Deferred automatic compaction while a Code Mode script's report still needs to be delivered.
@@ -467,11 +505,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
   - 🟢 Kept MCP server details open after a reconnect failure in `/mcp` and `/plugin`, so users can read the error and retry or sign in.
   - 🟢 Made `claude mcp remove` explain that claude.ai connectors must be turned off in `/mcp` or removed from the claude.ai account.
 
-[All 1,686 changes in 2.1.330](releases/2.1.330.md)
+**[…and 1,676 more](releases/2.1.330.md)**
 
 ---
 
 ### 2.1.329 ◆◆◆◆
+
+:point_right: **[All 2,113 changes in 2.1.329](releases/2.1.329.md)** (1,898 🔴, 5 🟡, 210 🟢)
 
 - Task list and controls
   - 🔴 Added a transcript notice naming the stopped job when you stop a scheduled task from `/tasks`.
@@ -487,11 +527,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
   - 🟢 Changed `/code-review` on most models to compare the whole branch against the default branch when you don't name a target.
   - 🟢 Changed `/code-review` with a pull request URL or with a pull request number and `--fix` to stop without reviewing if it can't read the pull request diff.
 
-[All 2,113 changes in 2.1.329](releases/2.1.329.md)
+**[…and 2,103 more](releases/2.1.329.md)**
 
 ---
 
 ### 2.1.328 ◆◆◆◇
+
+:point_right: **[All 2,107 changes in 2.1.328](releases/2.1.328.md)** (1,894 🔴, 3 🟡, 210 🟢)
 
 - Plugin updates and installation
   - 🔴 Loaded eligible installed plugin updates while a local session is idle: edits to existing skill, command, or agent text can take effect without a restart when the rest of the plugin still matches.
@@ -509,11 +551,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
   - 🔴 Added recovery for up to 100 eligible transcript rows that were written before a tool result was put back, with `tengu_foamy_spring` on by default.
   - 🔴 Fixed resume to choose the last real user prompt rather than a metadata-only row put back earlier in the transcript.
 
-[All 2,107 changes in 2.1.328](releases/2.1.328.md)
+**[…and 2,097 more](releases/2.1.328.md)**
 
 ---
 
 ### 2.1.327 ◆◆◆◆
+
+:point_right: **[All 1,821 changes in 2.1.327](releases/2.1.327.md)** (1,613 🔴, 1 🟡, 207 🟢)
 
 - 🔴 Removed the built-in Claude Test plugin: `/claude-test` and `/claude-test --ci`, the `onboard`, `fix` and `all` actions, `.claude-test/specs/` completion, the `Write Claude Test draft` tool and its preview, and the local browser helpers. The first-run flow, browser preview and approval, special MCP password and no-selection prompts, dev-server cleanup and account-change disconnects are gone. Claude Test on claude.ai still uses its separate connector.
 - 🔴 Removed the Claude Test pane, including startup and test progress, estimated time, rerun comparisons, results and screenshots, and the report link and browser controls governed by `CLAUDE_TEST_NO_OPEN`.
@@ -665,11 +709,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🟢 Fixed new artifact creation and first publish being refused after a person approved the call through an eligible local Agent SDK app, when the organization requires approval for each new artifact. The app must run the session in the foreground over standard input and output and ask for one-time approval on that call.
 - 🟢 Accepted the short `/_blob/…` path an artifact page shows, as well as the ID, when reading a single upload. Published-file and batch reads that encounter an upload now explain how to read it separately by ID.
 
-[All 1,821 changes in 2.1.327](releases/2.1.327.md)
+**[…and 1,672 more](releases/2.1.327.md)**
 
 ---
 
 ### 2.1.326 ◆◆◆◆
+
+:point_right: **[All 2,331 changes in 2.1.326](releases/2.1.326.md)** (1,648 🔴, 4 🟡, 679 🟢)
 
 - New terminal renderer
   - 🔴 Added a terminal renderer for inline and fullscreen output, enabled by `CLAUDE_CODE_NEW_RENDERER` or the `tengu_idempotent_willow` flag (off by default) in a terminal with screen reader mode off. It measures how wide the terminal draws characters such as emoji and accented letters where it can, or uses widths for known terminals when it can't measure.
@@ -689,7 +735,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - Artifacts
   - 🔴 Changed local Artifact live watching to default on when the service sends no setting. `tengu_slate_lantern` and `tengu_slate_lantern_ember` now default on, and the new `CLAUDE_CODE_ARTIFACT_LIVE_WATCH` variable overrides the first. It applies to sessions where Artifacts are available.
 
-[All 2,331 changes in 2.1.326](releases/2.1.326.md)
+**[…and 2,321 more](releases/2.1.326.md)**
 
 ---
 
@@ -1643,6 +1689,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.222 ◆◆◆◆
 
+:point_right: **[All 60 changes in 2.1.222](releases/2.1.222.md)** (37 🔴, 3 🟡, 20 🟢)
+
 - 🔴 Added a notice when a `/btw` side question, or an agent forked from one, is answered by a fallback model after a flagged message: "… This response was generated by <model> instead. Your session model is unchanged." It shows above the answer, stays in `/btw` history and starts the forked agent's result; SDK hosts get it as a `refusal_fallback` field on the side-question reply, and SDK model-switch messages gained a `scope` field (`"session"` when the main session switched).
 - 🔴 Fixed the main session's model-switch notice being lost when a fallback chain ended with an API error before producing a reply.
 - 🔴 Changed subagent result collection to skip discarded replies and whitespace-only text, using the latest remaining answer instead of returning discarded or blank output.
@@ -1654,7 +1702,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Added `x` to `/artifacts` to remove an attached artifact from the session's list ("Dismissed … from this session's list"), and marked attached rows "attached".
 - 🔴 Changed the footer's artifact strip to label hidden artifacts "+N more" and to add "/artifacts to see all" when names don't fit.
 
-[All 60 changes in 2.1.222](releases/2.1.222.md)
+**[…and 50 more](releases/2.1.222.md)**
 
 ---
 
@@ -1675,6 +1723,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.217 ◆◆◆◆
 
+:point_right: **[All 71 changes in 2.1.217](releases/2.1.217.md)** (49 🔴, 2 🟡, 20 🟢)
+
 - 🔴 Fixed `printf` commands whose format stacks several length modifiers (such as `%hhhd` or `%lLd`) being auto-approved without the argument checks other numeric formats get; arguments that aren't plain numbers (including ones holding `$(` or backticks) now make such a command ask first.
 - 🔴 Updated the background sessions list (`claude agents`): Home/End/PageUp/PageDown move through the list, key hints mention `ctrl+x` to stop or delete, deleting a pinned session also unpins it, and screen-reader labels identify pinned rows and folded finished sessions. In the simple view (`CLAUDE_CODE_FLEETVIEW_SIMPLE` or a remote switch, off by default), selected rows have a pointer, stopped and failed sessions have distinct icons, unnamed rows use "untitled session" or "session you came from", renaming warns about a duplicate name, working and idle counts are separate, folded finished rows name the failed count, an empty list names the logged-out state and `l` starts login, and pressing `q` twice quits; screen-reader mode also stops shortening pending-question and status-detail text. Renaming also gets more room by dropping the duplicate inline save/cancel hint; those keys stay in the footer.
 - 🔴 Changed unpinning a background session to also clear its saved manual position in the sessions list.
@@ -1686,7 +1736,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Added `CLAUDE_CODE_DISABLE_EXPLORE_INHERIT_CAP`, which makes the built-in Explore agent always use your main model instead of being capped at Opus on the Anthropic API.
 - 🔴 Added `CLAUDE_CODE_AMBER_ASTROLABE` (or a remote switch, off by default), which gives any model the system-prompt section telling Claude it's working autonomously and shouldn't stop to ask before reversible steps.
 
-[All 71 changes in 2.1.217](releases/2.1.217.md)
+**[…and 61 more](releases/2.1.217.md)**
 
 ---
 
@@ -1736,6 +1786,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.202 ◆◆◆◆
 
+:point_right: **[All 97 changes in 2.1.202](releases/2.1.202.md)** (78 🔴, 1 🟡, 18 🟢)
+
 - 🔴 Brought back the silent same-model retry after a refusal, missing from 2.1.181 through 2.1.201: when the account's `convolute_arcades` client data is on and the session runs the default Opus model, a refused response is retried on that same model without the model-switch notice, and an interactive main session continues from at least 80 characters of partial text for the first such retry in the session, unless the response stopped inside a tool call. With the switch on, requests to Anthropic's API and to Claude Platform on AWS after a refusal fallback carry the `x-is-refusal-fallback` header.
 - 🔴 Added `stop: true` to the ScheduleWakeup tool so Claude can end a self-paced `/loop` at once, cancelling its pending wakeups; the loop instructions now ask Claude every turn whether another iteration is worth running instead of always rescheduling. Self-paced `/loop` is behind `tengu_kairos_loop_dynamic`, which defaults off.
 - 🔴 Added Mermaid diagrams to Markdown artifacts: fenced code blocks marked `mermaid` render as diagrams in light or dark colors on the published page, and the code stays visible when a diagram fails to render. It's behind `tengu_artifact_mermaid_diagrams`, which defaults on.
@@ -1747,7 +1799,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Changed the built-in Claude Code help skill to give you documentation links without the trailing `.md`, so they open the rendered page; it still fetches the `.md` files itself.
 - 🔴 Let Bedrock, Mantle and Claude Platform on AWS sessions whose credentials come from the desktop app use AWS access keys, or an AWS config or credentials file (with `AWS_PROFILE` if set), passed in the environment, where they used to fail unless a bearer token or API key was set or authentication was skipped; Vertex sessions under the desktop app now use the Google credentials in the environment instead of failing, without running the local refresh step. When nothing usable is passed, the error explains that background agents and teammates can't use that credential kind.
 
-[All 97 changes in 2.1.202](releases/2.1.202.md)
+**[…and 87 more](releases/2.1.202.md)**
 
 ---
 
@@ -1935,6 +1987,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.182 ◆◆◆◆
 
+:point_right: **[All 101 changes in 2.1.182](releases/2.1.182.md)** (80 🔴, 21 🟡)
+
 - 🔴 Added `/migrate` and `claude migrate [codex|gemini] [--dry-run] [--yes]`, which imported OpenAI Codex and Gemini CLI setups (MCP servers, permission mode, subagents, skills, slash commands and `AGENTS.md` or `GEMINI.md` instructions) through a checkbox picker, or without one when given `--yes`; `/init` offered it when it found such config. `--yes` imports only user-level items with no warning, leaving project config, permission-mode changes and other warned-about items for individual selection in the terminal picker; migration was removed again in 2.1.183.
 - 🔴 Added a 60-second limit on waiting for response headers to a streaming API request: a request that gets none is aborted with "Request timed out: no response headers after 60s" and retried. `CLAUDE_CODE_CONNECT_TIMEOUT_MS` sets the limit, and 0 turns it off.
 - 🔴 Made `claude -p` give up after 10 minutes of waiting for background subagents or workflows at the end of a run, stopping them and any background shell commands with a note on stderr; `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` sets the limit, and 0 waits indefinitely.
@@ -1946,11 +2000,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Raised the auto mode classifier's sampling temperature from 0 to 1 when it runs on a model that accepts one, such as Sonnet 4.6 or Opus 4.6; by default the classifier uses the session's model.
 - 🔴 Made more Bash commands ask for approval: builtins such as `exit`, `return`, `shift`, `set` and `print` whose operands are only known at run time (a command substitution's output or a variable whose value isn't known in advance), as `declare`, `export` and `local` already did; `printf` operands known only at run time even without a `[`; the same checks for `bye` and `logout`; and redirect targets built from several parts. A backslash before a line break inside a word now counts as a line continuation.
 
-[All 101 changes in 2.1.182](releases/2.1.182.md)
+**[…and 91 more](releases/2.1.182.md)**
 
 ---
 
 ### 2.1.179 ◆◆◆◆
+
+:point_right: **[All 97 changes in 2.1.179](releases/2.1.179.md)** (86 🔴, 2 🟡, 9 🟢)
 
 - 🔴 Moved in-process agent-team teammates into the background tasks panel, where each row shows "idle", "awaiting approval" or "stopping", the current turn's time, tokens and queued messages. Removed the old teammate views: the tree under the spinner with message previews, the footer's teammate pills and Teams dialog (end, shut down, prune idle, hide or show panes), Shift+↑/↓ selection and Ctrl+Shift+O previews; stopping all background agents now also stops running teammates.
 - 🔴 Changed Ctrl+C while viewing a subagent or teammate to stop that agent (and, for a subagent, the subagents it started), or dismiss it once it has finished, instead of stopping every running background subagent; it still cancels the main turn if one is running.
@@ -1963,7 +2019,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made `/model` in print and SDK sessions refuse Fable 5 until its one-time usage-credit consent is given ("Fable 5 uses usage credits and needs a one-time consent · pick Fable from /model in an interactive session to set it up").
 - 🔴 Changed `/config` so picking Fable 5 before its usage-credit consent applies to the current session only, without saving it as your default (" · this session only — /model to set up"), and stopped it from being set as the teammate default model.
 
-[All 97 changes in 2.1.179](releases/2.1.179.md)
+**[…and 87 more](releases/2.1.179.md)**
 
 ---
 
@@ -1976,6 +2032,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.176 ◆◆◆◆
 
+:point_right: **[All 89 changes in 2.1.176](releases/2.1.176.md)** (65 🔴, 3 🟡, 21 🟢)
+
 - 🔴 Changed fork subagents (`CLAUDE_CODE_FORK_SUBAGENT` or a remote switch, off by default) to start only with `subagent_type: "fork"`: leaving `subagent_type` out now starts a fresh general-purpose agent, an `Agent(fork)` deny rule refuses them, and `isolation: "remote"` is refused for a fork. Resuming a custom agent named `fork` now uses that agent's own definition instead of the built-in fork's prompt and tools.
 - 🔴 Added automatic sign-in for HTTP and SSE MCP servers at `https://api.anthropic.com`: on the Anthropic API with a claude.ai login, Claude Code sends your claude.ai token itself (refreshing it once after a 401) instead of an MCP OAuth flow, unless the server config sets its own `Authorization` header, and `/mcp` stops offering to authenticate them; a refusal reads "api.anthropic.com rejected your claude.ai login" with a `/login` hint.
 - 🔴 Fixed SSE MCP connections dropping transport-provided headers, including the negotiated MCP protocol version, when those headers arrive as a `Headers` object.
@@ -1987,11 +2045,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Widened Bash's dangerous `rm`/`rmdir` check, which always asks and can't be allowed by rules, to globs that would empty the working folder, an added working folder or a parent of either (`rm -rf *`), targets behind symlinks (including a symlinked home folder), relative globs in commands chained with `;`, `|` or `&` or after a `cd` it can't follow, and globs built from variables, `~`, `..` or `//`; path spellings such as `/bin/rm` and `/usr/bin/env rm` now count too.
 - 🔴 Escaped transcript tags and normalized line separators in auto mode's safety-classifier tool inputs, added the same escaping to user messages when its JSON-line transcript format is enabled, and escaped `<user_claude_md>` tags in the CLAUDE.md it reads.
 
-[All 89 changes in 2.1.176](releases/2.1.176.md)
+**[…and 79 more](releases/2.1.176.md)**
 
 ---
 
 ### 2.1.175 ◆◆◆◆
+
+:point_right: **[All 21 changes in 2.1.175](releases/2.1.175.md)** (17 🔴, 2 🟡, 2 🟢)
 
 - 🔴 Added a warning when a model outside `availableModels` is asked for: "Model "X" is restricted by your organization's settings. Using Y instead." It shows as an interactive startup notice for `--model`, `ANTHROPIC_MODEL` or the `model` setting, in verbose stream-json output for print and SDK sessions, and as a notification when a subagent's model or a Remote Control model switch is blocked; ordinary `-p` text output doesn't display the startup warning.
 - 🔴 Applied `availableModels` to plan mode's switch to Opus (`opusplan`) or Sonnet (Haiku plan mode) and to a skill's or slash command's `model`: a model outside the list now leaves the session on its current model (plan mode: the resting model). Resuming a session whose agent names a blocked `model` now also leaves the session on its current model instead of the default, and the model named in the session header and the model and effort dialogs skips one outside the list.
@@ -2004,7 +2064,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made `/model` check with the server before switching to Mythos 5 on the Anthropic API when the account's model list doesn't offer it, refusing with "Mythos 5 isn't available for your account yet." if the server doesn't know the model.
 - 🔴 Changed the refusal notice to say the model "has safety measures that flagged something in this session", where it said "has measures".
 
-[All 21 changes in 2.1.175](releases/2.1.175.md)
+**[…and 11 more](releases/2.1.175.md)**
 
 ---
 
@@ -2198,6 +2258,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.166 ◆◆◆◆
 
+:point_right: **[All 127 changes in 2.1.166](releases/2.1.166.md)** (105 🔴, 1 🟡, 21 🟢)
+
 - 🔴 Added `--cloud` for starting a cloud session (`claude --cloud "<task>"`) or attaching to one by session ID or claude.ai/code URL. `--remote` still works as a deprecated alias, and the error messages, the `--bg` hint and `/session` now name `--cloud`.
 - 🔴 Made attaching to a cloud session with `claude --cloud <session-id>` let you leave it with ← on an empty prompt (the footer offers "← for agents"), and open the `claude agents` view once you've left.
 - 🔴 Made a terminal attached to a cloud session switch back any permission mode change the session refuses, with the "Remote session couldn't switch to … mode" notice (before, only Shift+Tab did that, and other changes got an error message), and show a mode change made elsewhere in the session.
@@ -2209,7 +2271,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Changed the fullscreen renderer offer from a welcome-screen notice shown up to three times into a one-time "Try the new fullscreen renderer?" dialog: "Yes, try it" saves `tui: "fullscreen"` and restarts in fullscreen, "Not now" dismisses it for good, and neither the dialog nor the reworded `/tui fullscreen` tip appears once `tui` is set. Both stay behind a remote switch that's off by default; `CLAUDE_CODE_FORCE_FULLSCREEN_UPSELL` still forces the dialog, except in background sessions, which never show it.
 - 🔴 Added a text version of `/mcp` for Remote Control: with no arguments it counts servers that are connected, connecting, not connected and disabled, and `/mcp reconnect|enable|disable [<server>|all]` acts on the running terminal session. Reconnecting from Remote Control now refuses the IDE connection and servers that are disabled, already reconnecting or pending approval, saying why.
 
-[All 127 changes in 2.1.166](releases/2.1.166.md)
+**[…and 117 more](releases/2.1.166.md)**
 
 ---
 
@@ -2222,6 +2284,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.163 ◆◆◆◆
 
+:point_right: **[All 124 changes in 2.1.163](releases/2.1.163.md)** (97 🔴, 5 🟡, 22 🟢)
+
 - 🔴 Added recovery for sessions that sign in with a token from the environment and hit a 401 they can't refresh: Claude Code waits for a rotated `CLAUDE_CODE_OAUTH_TOKEN` (up to `CLAUDE_CODE_OAUTH_401_WAIT_MS`; 60 seconds by default in cloud sessions, otherwise no wait), and a cloud session still failing after `CLAUDE_CODE_AUTH_FAIL_EXIT_MS` (10 minutes by default) exits so its runner restarts it with fresh credentials.
 - 🔴 Changed a refresh token the server rejects as dead to be cleared from the saved credentials, and treated an empty saved refresh token as dead, so later sessions stop retrying it.
 - 🔴 Made fetching, messaging and polling cloud sessions stop early on providers other than the Anthropic API, with "Remote sessions are only available on the first-party Anthropic API provider." (creating one already did), and skipped archiving them there.
@@ -2233,11 +2297,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made Remote Control run as a background daemon service record the environment it registered for its folder in a pointer file (refreshed hourly) and ask to reuse it after a restart, so earlier sessions can reconnect; while the process that wrote the pointer is still running, it registers a new environment instead.
 - 🔴 Changed permission answers from Remote Control that switch the permission mode to go through the session's mode checks; a mode the session can't use falls back to `default`.
 
-[All 124 changes in 2.1.163](releases/2.1.163.md)
+**[…and 114 more](releases/2.1.163.md)**
 
 ---
 
 ### 2.1.162 ◆◆◆◆
+
+:point_right: **[All 118 changes in 2.1.162](releases/2.1.162.md)** (89 🔴, 3 🟡, 26 🟢)
 
 - 🔴 Fixed the Bash permission parser's handling of `${…}` expansions that contain quotes, backticks, `$(…)` or line breaks, which it could end at the wrong `}`; ones it can't parse are now treated as too complex to approve automatically.
 - 🔴 Tightened how Bash permission checks follow shell variables: `unset` (and the wrapped `unsetenv` form) of `IFS`, `PS4` or other variables that change how commands run now needs approval, unset variables are tracked as empty, and assignments bash doesn't keep (in subshells, earlier pipeline stages, background `&` commands or `VAR=x command` prefixes) no longer count for later commands.
@@ -2250,11 +2316,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made reading a notebook that isn't valid JSON, or has no `cells` array of cell objects, fail with a clear message (for example that the file may be truncated or still being written).
 - 🔴 Fixed reads of notebooks with missing or null top-level metadata, using Python for code cells when the notebook doesn't name a language.
 
-[All 118 changes in 2.1.162](releases/2.1.162.md)
+**[…and 108 more](releases/2.1.162.md)**
 
 ---
 
 ### 2.1.161 ◆◆◆◆
+
+:point_right: **[All 114 changes in 2.1.161](releases/2.1.161.md)** (83 🔴, 9 🟡, 22 🟢)
 
 - 🔴 Made `/fork`, which starts a background agent that carries the whole conversation, available in local interactive sessions outside coordinator mode, and made pressing `f` on a side question fork that way instead of branching the conversation. Before, both needed `CLAUDE_CODE_FORK_SUBAGENT` or a remote rollout, and `/fork` otherwise ran `/branch`, which no longer has `fork` as an alias.
 - 🔴 Showed more of the interface in `claude --remote` sessions: the permission-mode indicator, the terminal progress bar, usage-limit and usage-credit notices, model-deprecation warnings, the server-sent startup notice and "[Request interrupted by user]" markers. The hint after the first Ctrl+C now reads "detach (session keeps running)" instead of "exit".
@@ -2267,7 +2335,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Renamed the teammate notices from "N agents spawned" and "N agents shut down" to "N teammates started" and "N teammates shut down", and dropped "swarm" from the `/color` and `/rename` refusals in teammate sessions.
 - 🔴 Changed the usage-limit message for a monthly spend cap (`org_level_disabled_until`, or the new `org_spend_cap_reached`) to "You've hit your monthly spend limit" or "your org's monthly spend limit", with where to raise it (claude.ai/settings/usage, or claude.ai/admin-settings/usage on Team and Enterprise) or a request to ask an admin. `org_spend_cap_reached` also gets the cap wording in fast mode and the other limit messages, no longer clears the saved fast-mode preference or disables its saved organization eligibility, and reaches SDK hosts as `org_level_disabled_until`.
 
-[All 114 changes in 2.1.161](releases/2.1.161.md)
+**[…and 104 more](releases/2.1.161.md)**
 
 ---
 
@@ -2291,6 +2359,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.157 ◆◆◆◆
 
+:point_right: **[All 113 changes in 2.1.157](releases/2.1.157.md)** (78 🔴, 3 🟡, 32 🟢)
+
 - 🔴 Added a silent retry after a safety-filter refusal for sessions on the default Opus model, turned on by a server-side setting (`convolute_arcades` in the account's client data): the message is sent again on the same model, without switching models or showing the fallback notice, and later requests in the session carry an `x-is-refusal-fallback: true` header.
 - 🔴 Changed history navigation in the prompt: up or down on the first or last line now goes straight to the previous or next prompt instead of first moving through wrapped rows, and a recalled prompt puts the cursor at its end rather than its start; `k` and `j` in vim normal mode work the same way. Before, a remote switch that was off by default turned this on.
 - 🔴 Added a "History N/M" label to the prompt's border while you browse this project's earlier prompts, behind a remote switch that's off by default.
@@ -2302,7 +2372,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Hid notices that a background task was killed and left subagents out of the footer's background-task indicator in interactive sessions, behind a remote switch that's on by default; before, only fork-subagent mode (`CLAUDE_CODE_FORK_SUBAGENT` or a remote switch that was off by default) did this.
 - 🔴 Let project and local settings set `autoMemoryDirectory` once you've accepted the workspace trust dialog, and in non-interactive sessions; managed settings and `--settings` still win, and user settings come after.
 
-[All 113 changes in 2.1.157](releases/2.1.157.md)
+**[…and 103 more](releases/2.1.157.md)**
 
 ---
 
@@ -2313,6 +2383,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 ---
 
 ### 2.1.154 ◆◆◆◆
+
+:point_right: **[All 128 changes in 2.1.154](releases/2.1.154.md)** (83 🔴, 2 🟡, 43 🟢)
 
 - 🔴 Added an `ultracode` effort level wherever dynamic workflows are on and the model supports xhigh: it sets xhigh effort and tells Claude to run a Workflow for every substantive task, with reminders while it's on and no workflow usage prompt. It lasts for the session and is set with `/effort ultracode`, the `/effort` slider, the effort control of the model picker opened by its shortcut or from `/config`, the `ultracode` setting (for example through `--settings`) or the SDK's `apply_flag_settings` request; `/model` lists it too but ignores the choice.
 - 🔴 Changed the one-time "Auto mode is now Claude Code's default permission mode" announcement from a dialog you dismiss with Enter to a notice added to the conversation shortly after a session starts in auto mode by default.
@@ -2325,7 +2397,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Showed HTTP and SSE MCP servers whose OAuth discovery metadata fails validation after an authentication challenge as needing authentication, with the reason ("Server OAuth metadata invalid: …") in `/mcp`, instead of as failed.
 - 🔴 Stopped MCP servers from being reconnected or replaced when their configuration changes only in key order, plugin source, a recorded configuration error, or a stdio server's `type` or `args` being left out.
 
-[All 128 changes in 2.1.154](releases/2.1.154.md)
+**[…and 118 more](releases/2.1.154.md)**
 
 ---
 
@@ -2460,6 +2532,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.147 ◆◆◆◆
 
+:point_right: **[All 80 changes in 2.1.147](releases/2.1.147.md)** (59 🔴, 2 🟡, 19 🟢)
+
 - 🔴 Made `/logout` and `claude auth logout` revoke the saved claude.ai refresh token with Anthropic before signing out (5-second limit; if that fails, sign-out continues locally). Sessions on other providers and background sessions skip it.
 - 🔴 Made Claude Code wait up to 5 seconds at startup for the organization's policy limits to load when none are cached yet, instead of loading them in the background; this covers API-key users and Team or Enterprise claude.ai sign-ins on Anthropic's API, but not `claude auth` commands.
 - 🔴 Removed the Max-plan restriction on auto mode for Opus 4.6 and Sonnet 4.6 in Anthropic API sessions.
@@ -2471,7 +2545,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made the `claude agents` view respect the `tap` voice mode: holding Space on an empty prompt or reply no longer starts push-to-talk there, and the "hold space to speak" hint is hidden.
 - 🔴 Changed auto mode's classifier rules: the hard block on getting around safety checks, renamed "Auto-Mode Bypass", now also covers jailbreaking the classifier and retrying a denied action another way, and drops the clause that blocked whenever the stated reason was a classifier outage or false positive; adding or widening allow rules the user didn't ask for now counts as self-modification.
 
-[All 80 changes in 2.1.147](releases/2.1.147.md)
+**[…and 70 more](releases/2.1.147.md)**
 
 ---
 
@@ -2572,6 +2646,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.144 ◆◆◆◆
 
+:point_right: **[All 109 changes in 2.1.144](releases/2.1.144.md)** (58 🔴, 2 🟡, 49 🟢)
+
 - 🔴 Brought back Ctrl+E on Bash and PowerShell permission prompts, missing in 2.1.142 and 2.1.143: it asks the model to explain the command, why Claude is running it and what could go wrong, with a low, medium or high risk rating; the `permissionExplainerEnabled` config setting turns it off.
 - 🔴 Made permission prompts send a desktop notification and a `permission_prompt` Notification hook event after at least 6 seconds without interaction: "Claude needs your permission", or "Claude Code needs your approval for the plan" and "Claude Code wants to enter plan mode" for plan prompts (2.1.143 sent none, and 2.1.142 only for plan approval).
 - 🔴 Made the Bash permission check ask before more kinds of commands: zsh `<N-M>` range globs, brace expansion holding `$((…))` arithmetic with spaces, such as `{1..$((2 + 3))}` (plain `{a,b}` and `{1..3}` already asked), `read`, `printf -v`, `getopts`, `mapfile` and similar commands that write `IFS`, `PATH`-like or special shell variables (that list now also has `HISTFILE`, `ZDOTDIR` and `NULLCMD`), `declare -n`/`-i`/`-a`/`-A` reached through a wrapper such as `command` or `builtin` (the plain form already asked), array subscripts holding `$` or backticks in operands of `printf`, `print`, `getopts`, `set` and similar builtins, `set -o` options outside a safe list, `print -P` with a substitution, `jobs -x`, `find` with glob characters (`[`, `]`, `*` or `?`, quoted or not) in a path or other argument outside its pattern options such as `-name`, a `[[ … ]]` test whose quoted operand holds `]]` followed by a command separator, zsh builtins such as `setopt`, `repeat` and `zcompile`, and commands whose heredoc or other text the parser couldn't fully read. Its analysis also now looks inside `if`, `while`, `for` and `case` bodies, functions and `|&` pipelines.
@@ -2583,7 +2659,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made background sessions take priority over `CLAUDE_CODE_NO_FLICKER=0`, `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN`, iTerm2's tmux integration (`tmux -CC`) and the Windows-over-SSH check when choosing fullscreen rendering; the `local-agent` entrypoint still stays out of fullscreen.
 - 🔴 Stopped deleting a background session's transcript when the session is deleted from the agent view, undoing 2.1.143's change.
 
-[All 109 changes in 2.1.144](releases/2.1.144.md)
+**[…and 99 more](releases/2.1.144.md)**
 
 ---
 
@@ -2685,6 +2761,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.140 ◆◆◆◆
 
+:point_right: **[All 68 changes in 2.1.140](releases/2.1.140.md)** (51 🔴, 4 🟡, 13 🟢)
+
 - 🔴 Stopped sandbox cleanup from deleting a `hooks` or `config` file or folder created at the top of the working directory, and from recursively deleting a newly created `HEAD` directory. It still removes new `HEAD` files and new `objects` or `refs` paths (which could make the folder pass for a bare git repository), now also removes a newly planted `.git` file, and blocks writes to an existing `.git` file.
 - 🔴 Made shutting down the sandbox close its network proxies' open connections and force-stop its Linux bridge processes after 1.5 seconds instead of 5, so a lingering proxy connection no longer holds the shutdown open.
 - 🔴 Fixed the agents view skipping a later automatic relaunch when an update was ready before the six-hour delay after its previous relaunch had ended: it now rechecks that delay hourly while the terminal is unfocused, and still waits for an hour without input.
@@ -2696,7 +2774,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Stopped counting ongoing `/loop`, routine and scheduled-task sessions as completed in the agents view after a successful turn, and stopped putting them in the pull-request review group.
 - 🔴 Made the agents-view heading follow the folder selected for new work, including an `@repository` choice, instead of always showing the launch folder.
 
-[All 68 changes in 2.1.140](releases/2.1.140.md)
+**[…and 58 more](releases/2.1.140.md)**
 
 ---
 
@@ -2806,6 +2884,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.132 ◆◆◆◆
 
+:point_right: **[All 122 changes in 2.1.132](releases/2.1.132.md)** (91 🔴, 3 🟡, 28 🟢)
+
 - 🔴 Made the Bash permission check treat more assignments as too complex to approve automatically: assignments to command-lookup variables (`PATH`, `BASH_ENV`, `ENV`, `CDPATH`, `GLOBIGNORE`, `SHELL`, `FPATH`, `MANPATH`, `MAILPATH`, `BASH_LOADABLES_PATH`, `MODULE_PATH`, and names starting with `LD_`, `DYLD_` or `BASH_FUNC_`), and assignments to integer shell variables such as `RANDOM`, `SECONDS` or `LINENO` whose value holds `[`, a backtick, `$(`, a letter from A–Z or a–z, or an underscore. The check also treats any `for` loop using a name from either group as too complex, even when its values are literal numbers. The command-lookup names and prefixes match regardless of letter case.
 - 🔴 Made the Bash permission check also treat these forms as too complex: `export` with an array subscript, `{name}>` redirects that assign a file-descriptor variable, redirect targets starting with `=`, backslash-escaped braces, zsh `$name[expr]`, `$name:mod` and `$+`/`$^`/`$=`/`$~` expansions, `[[ ]]` tests containing an expansion or a command or process substitution, `[` and `[[` tests with a quote where the operator should be, backtick bodies with escapes the parser can't follow, and commands containing an unpaired UTF-16 surrogate.
 - 🔴 Fixed the Bash permission parser reading a `#` inside a word as the start of a comment, treating `[[` as a test even when no space follows, and missing backticks and `<(…)`/`>(…)` inside `[[ ]]`; it also now checks redirects on a statement that runs no command of its own, which it used to skip.
@@ -2817,11 +2897,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Added a default auto mode allow rule for scheduling Claude Code tasks with `CronCreate`, `CronDelete`, `CronList` or `RemoteTrigger`.
 - 🔴 Gave auto mode's second-stage and tool-call classifier requests up to 120 seconds, with each attempt cut off at 60 seconds; every classifier request used to time out after 30 seconds, which the first stage keeps.
 
-[All 122 changes in 2.1.132](releases/2.1.132.md)
+**[…and 112 more](releases/2.1.132.md)**
 
 ---
 
 ### 2.1.131 ◆◆◆◆
+
+:point_right: **[All 14 changes in 2.1.131](releases/2.1.131.md)** (10 🔴, 3 🟡, 1 🟢)
 
 - 🔴 Stopped sending `ANTHROPIC_CUSTOM_HEADERS` with the Amazon Bedrock and Google Vertex AI setup wizards' model tests and with those two providers' model-availability checks; the bundled Anthropic SDK used to add those headers to every client by itself, and now only Claude Code's own request clients add them.
 - 🔴 Stopped raising the bundled SDK's warning that `thinking.type=enabled` is deprecated, which 2.1.129 gave whenever a request sent fixed-budget thinking with the model id `claude-opus-4-6` or `claude-mythos-preview` (as `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` does for Opus 4.6); it went to stderr in `-p` runs and to the error log in interactive sessions. It now prints that warning instead for fixed-budget requests to custom model IDs such as `0`, because the new check tests the list's index names rather than the model names it holds.
@@ -2834,11 +2916,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Fixed requests failing when `ANTHROPIC_CUSTOM_HEADERS` contains a colon with no header name; those lines are now ignored instead of becoming invalid HTTP headers.
 - 🟡 (2.1.199) Stopped failing a request when an Amazon Bedrock response stream carries an error event after at least one part of the reply (a block of text, thinking or a tool call) has finished: Claude Code now keeps the finished parts, without a stop reason unless the stream had already supplied one, and doesn't raise a request error. With partial-message output enabled, SDK and stream-json output also forwards the API's error chunk as a `stream_event`; previously the SDK threw before forwarding it. When no part had finished and no stop reason arrived, both versions retry the request without streaming, unless that fallback is turned off; with it off, the error now reads "Stream ended without receiving any events" instead of the API's own error.
 
-[All 14 changes in 2.1.131](releases/2.1.131.md)
+**[…and 4 more](releases/2.1.131.md)**
 
 ---
 
 ### 2.1.129 ◆◆◆◆
+
+:point_right: **[All 118 changes in 2.1.129](releases/2.1.129.md)** (86 🔴, 4 🟡, 28 🟢)
 
 - 🔴 Changed file writes to reject a symlink at the destination and use random, exclusively created temporary files. Project/local settings also reject a symlinked parent outside the user settings directory; user-directory settings and global configuration writes still allow symlinks.
 - 🔴 Added organization-controlled permissions to claude.ai connector tools: blocked tools disappear from Claude's tool list, while ask-only tools always need approval, even with allow rules, bypass mode or auto mode, and don't offer a permanent-approval choice.
@@ -2851,7 +2935,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Added `claude plugin validate` warnings explaining that `CLAUDE.md` and `CLAUDE.local.md` at a plugin's root aren't loaded as project context.
 - 🔴 Changed plugin downloads to keep their source-derived cache directory instead of renaming it to the plugin's declared name, and stopped install/update cleanup from deleting an old directory that contains the new one.
 
-[All 118 changes in 2.1.129](releases/2.1.129.md)
+**[…and 108 more](releases/2.1.129.md)**
 
 ---
 
@@ -2976,6 +3060,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 
 ### 2.1.122 ◆◆◆◆
 
+:point_right: **[All 82 changes in 2.1.122](releases/2.1.122.md)** (62 🔴, 2 🟡, 18 🟢)
+
 - 🔴 Fixed resumed sessions losing their earlier messages when the transcript names a parent message that isn't in the file: the loader now reads the whole file in that case instead of stopping at the gap, and tool results are no longer saved pointing at an assistant message that was never written.
 - 🔴 Saved the title Claude Code generates for a session (the one it puts in the terminal tab) into the transcript and used it wherever you haven't named the session: the `/resume` list, its search and autocomplete, `--resume <title>`, the session name shown where "/rename to add a name" used to appear, and the status line's `session_name`. A name generated when you accept a plan is now stored the same way instead of as a custom name. Sessions started with an agent type no longer get a generated title (the terminal title falls back to the agent type), and a title that arrives after you've switched to another session is dropped.
 - 🔴 Made `--resume` refuse a session that's currently running as a background agent, with "Use `claude agents` to find and attach to it, or add --fork-session to branch off a copy."; in print mode, `--continue`, `--resume` and `--teleport` also clear cached session state before loading.
@@ -2987,11 +3073,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made the `awsAuthRefresh` command run once for concurrent requests and not again within 30 seconds of a refresh; changing settings resets that wait.
 - 🔴 Made the cloud environment lookup used when starting a cloud session refresh the claude.ai sign-in and retry once after a 401, instead of failing.
 
-[All 82 changes in 2.1.122](releases/2.1.122.md)
+**[…and 72 more](releases/2.1.122.md)**
 
 ---
 
 ### 2.1.120 ◆◆◆◆
+
+:point_right: **[All 105 changes in 2.1.120](releases/2.1.120.md)** (79 🔴, 6 🟡, 20 🟢)
 
 - 🔴 Showed the end-of-turn duration line ("✻ Worked for 4s") after every response that called the model, not only after turns longer than 30 seconds; in focus view the line also says how many messages it hid ("3 messages hidden (/focus to show)").
 - 🔴 Added `CLAUDE_CODE_LEAN_PROMPT` (or remote switches, off by default): with Claude Opus 4.7 it swaps most of the system prompt for a short "# Harness" section and sends much shorter descriptions of Bash, Read, Write, Edit, Grep, Glob, WebFetch, WebSearch, TodoWrite and Agent; with any model it trims the memory instructions to a short list of memory types and moves the full guide into a `memory-types` skill Claude loads before saving a memory.
@@ -3004,11 +3092,13 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Changed Claude in Chrome's bridge connection to use a 60-second response timer for tool calls (120 before, 2 for listing tabs), paused during permission prompts, and fail calls at once when the extension disconnects or the connection drops. Disconnect errors ask Claude to retry in a few seconds; timeouts suggest a lighter operation, pings run every 30 seconds with a 90-second silence limit, a connect stuck for 30 seconds starts over, sign-in failures retry, and tab lists from several extensions are no longer merged over the bridge.
 - 🔴 Rewrote the Explore subagent's description so Claude uses it to find files and symbols, not for code review, design-doc audits or open-ended analysis, because it reads excerpts rather than whole files.
 
-[All 105 changes in 2.1.120](releases/2.1.120.md)
+**[…and 95 more](releases/2.1.120.md)**
 
 ---
 
 ### 2.1.117 ◆◆◆◆
+
+:point_right: **[All 78 changes in 2.1.117](releases/2.1.117.md)** (50 🔴, 1 🟡, 27 🟢)
 
 - 🔴 Removed `/autocompact` (the auto-compact window picker and its print-mode form); the `autoCompactWindow` setting and `CLAUDE_CODE_AUTO_COMPACT_WINDOW` still work, `/context` no longer points to the command, and the notice after an auto-compaction at a lowered window now says to set `autoCompactWindow` in settings.json.
 - 🔴 Made more Bash commands ask before running instead of passing as read-only: `cd` with two or more directory arguments (zsh's `cd OLD NEW`), `find` whose `-delete`, `-exec` or similar action is disguised with quotes or backslashes, ambiguous `sed -i` arguments that could hide another script, `git ls-remote` with a URL or more than one argument, `git reflog` subcommands other than `show` and `list`, `man` with a file path outside its keyword searches or with `-l`, `test` with `-v`, `-R`, `-a`, `-o` or an argument containing `[`, `date --iso-8601` followed by an argument, `rg -z`, `file -z`/`--uncompress`, and `file` in the PowerShell tool.
@@ -3021,7 +3111,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Fixed default-branch detection returning the branch `origin/HEAD` names when that remote branch doesn't exist; it now falls back to `main` or `master`.
 - 🔴 Made GitHub repository detection fall back to `git config remote.origin.url`, and try again later after a failure instead of remembering it for the rest of the session.
 
-[All 78 changes in 2.1.117](releases/2.1.117.md)
+**[…and 68 more](releases/2.1.117.md)**
 
 ---
 
@@ -3032,6 +3122,8 @@ Correction: We previously attributed this change to event filters. The seven-ent
 ---
 
 ### 2.1.113 ◆◆◆◆
+
+:point_right: **[All 103 changes in 2.1.113](releases/2.1.113.md)** (64 🔴, 2 🟡, 37 🟢)
 
 - 🔴 Removed the `/autopilot`, `/bugfix`, `/dashboard`, `/docs` and `/investigate` commands, each of which started a remote Claude Code session that ran that workflow on your task; they were offered to claude.ai sign-ins whose organization allows remote sessions.
 - 🔴 Renamed the bundled `/less-permission-prompts` skill to `/fewer-permission-prompts`; its instructions are unchanged apart from the title.
@@ -3044,7 +3136,7 @@ Correction: We previously attributed this change to event filters. The seven-ent
 - 🔴 Made deep links (`claude-cli://open`) stricter about what they hand to the new session: a working directory that's a network path or contains invisible or bidirectional-control characters is now refused, C1 control characters are refused in the directory and the prompt, and directory and prompt now travel base64-encoded (`--deep-link-cwd-b64`, `--prefill-b64`) to Ghostty, Tilix, xterm and other terminals without a launch rule of their own. A terminal that won't start in the directory is retried without it, launch failures print "Deep link error: …", and a prefilled prompt can no longer be read as `--settings` or `--setting-sources` when settings load early.
 - 🔴 Made the Vertex AI regions `us` and `eu` use Google's multi-region endpoints (`aiplatform.us.rep.googleapis.com`, `aiplatform.eu.rep.googleapis.com`) instead of a `us-aiplatform…` or `eu-aiplatform…` host; the Vertex setup wizard now suggests `us` and `eu`.
 
-[All 103 changes in 2.1.113](releases/2.1.113.md)
+**[…and 93 more](releases/2.1.113.md)**
 
 ---
 
