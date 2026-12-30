@@ -12,7 +12,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 129 releases from 2.1.**111** to 2.1.**358**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 130 releases from 2.1.**111** to 2.1.**358**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -207,6 +207,30 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 :point_right: **[1 change in 2.1.350](releases/2.1.350.md)** (1 🔴)
 
 - 🔴 Changed the Tool Search compliance check for HIPAA-marked hosted sessions to recognize Cowork cloud launches (`remote_cowork` and `remote_cowork_trigger`) and explicitly check `remote_trigger` launches whose origin isn't `claude_ai_chat`. Self-hosted workers are still excluded, and the existing `CCR_SESSION_PROFILE` exclusion now applies before any hosted launch path is checked. The check still requires an eligible Anthropic connection and a fetched verdict for the current identity that enforces `allow_tool_search`. It also fails if experimental betas are disabled or the request already blocks Tool Search.
+
+---
+
+### 2.1.348 ◆◆◆◆
+
+:point_right: **[All 1,946 changes in 2.1.348](releases/2.1.348.md)** (1,761 🔴, 3 🟡, 182 🟢)
+
+- Claude Science
+  - 🔴 Added a GPU opt-in for sandboxed Claude Science runs on macOS. It asks `Let code use this Mac's GPU?` and warns `Code could then do anything you can on this Mac.` With GPU use enabled, it warns that code could get out of the sandbox. It saves the answer in `claude-science-mac-gpu.json` and skips the question when `compute-config.json` already turns `macGpu` on or `CS_COMPUTE_MAC_GPU` is set.
+  - 🔴 Added macOS handling for Claude Science's GPU settings, `CS_COMPUTE_MAC_GPU` and `macGpu` in `compute-config.json`. With `CS_COMPUTE_MAC_GPU=on`, it warns that this lets code get out of the sandbox; with `macGpu`, it says so only when your admin's settings block the GPU.
+- Auto mode
+  - 🔴 Changed most sessions on a cloud provider or gateway, or with telemetry or feature flags turned off, to ask you, instead of using auto mode's safety check, in plan mode and for agents set to `permissionMode: auto`, unless you've turned auto mode on yourself. This starts on February 16, 2027, without waiting for the server to turn it on.
+  - 🔴 Changed unattended Claude Desktop sessions on your computer so they're no longer held out of auto mode just because they run locally. With nobody there to ask, auto mode's safety check can still decide in plan mode and for agents set to `permissionMode: auto`.
+  - 🔴 Fixed auto mode mistaking some overloaded, rate-limited, or failed API responses for server-side safety-check refusals and showing misleading proxy or gateway advice.
+- Idle and resumed conversation prompts
+  - 🔴 Changed the five-hour usage warning for eligible idle conversations to ask `Continue this conversation?` instead of `Resume this conversation?`. It offers `Continue` and explains that Claude has to re-read the whole conversation to continue.
+  - 🔴 Added `Compact, then continue` to the usage warning for continuing eligible conversations left idle in an open session. It says `Usually uses some of your limit now, less later` and runs `/compact` when you choose it.
+- Usage limits
+  - 🔴 Added a recheck for automatic turns held by a 5-hour, 7-day, or overage usage limit. Eligible connections to Claude's API must pass a small-model test request to lift the hold; other connections that reach the recheck can lift it without that request. Claude Code waits at least 10 minutes after lifting a hold before rechecking.
+- Shell startup and snapshots
+  - 🔴 Changed shell snapshot startup in Claude Desktop Code tab sessions on non-Windows systems to capture exports from an interactive Bash login shell when your shell is Bash, `~/.bashrc` checks whether the shell is interactive, `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` isn’t enabled and shell exports haven’t already been recorded.
+  - 🔴 Added a filter for interactive Bash export capture in Claude Desktop Code tab sessions that leaves out prompt, terminal, history and SSH agent variables such as `PS1`, `TERM` and `SSH_AUTH_SOCK`.
+
+**[…and 1,936 more](releases/2.1.348.md)**
 
 ---
 
