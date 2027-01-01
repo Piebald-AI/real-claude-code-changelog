@@ -12,7 +12,7 @@ Here are 3 examples of changes that were shipped but not announced at all:
 
 > **A comment from a writer on a watched Artifact can trigger automatic edits to it**, subject to server-side re-checks on the writer, the edit grant, file count, size and rate. *(2.1.248)*
 
-There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 130 releases from 2.1.**111** to 2.1.**358**.
+There are a lot more (over 100) in the [changelog below](#changelog).  **Coverage:** 131 releases from 2.1.**111** to 2.1.**358**.
 
 :point_right: **[Read the changelog ↓](#changelog)**
 
@@ -207,6 +207,31 @@ If so, please [open an issue](https://github.com/Piebald-AI/real-claude-code-cha
 :point_right: **[1 change in 2.1.350](releases/2.1.350.md)** (1 🔴)
 
 - 🔴 Changed the Tool Search compliance check for HIPAA-marked hosted sessions to recognize Cowork cloud launches (`remote_cowork` and `remote_cowork_trigger`) and explicitly check `remote_trigger` launches whose origin isn't `claude_ai_chat`. Self-hosted workers are still excluded, and the existing `CCR_SESSION_PROFILE` exclusion now applies before any hosted launch path is checked. The check still requires an eligible Anthropic connection and a fetched verdict for the current identity that enforces `allow_tool_search`. It also fails if experimental betas are disabled or the request already blocks Tool Search.
+
+---
+
+### 2.1.349 ◆◆◆◆
+
+:point_right: **[All 2,504 changes in 2.1.349](releases/2.1.349.md)** (2,306 🔴, 2 🟡, 196 🟢)
+
+- MCP event subscriptions
+  - 🔴 Changed MCP event subscription approval prompts and their safety explanations to show `Time limit: <duration>.` only when a limit applies. They no longer warn that the server's event name and last cursor are sent without being shown, that the name can contain invisible characters, that a proxy can read arguments sent in headers, or that incoming events can start turns in which Claude reads the server's data. They still say `When an event arrives, Claude can act with your current permissions.`
+  - 🟢 Opened MCP event subscriptions as an opt-in beta for Pro, Max and Ultra, with an updated approval prompt that can show the event's description, arguments and reason for asking. Details are at https://code.claude.com/docs/en/mcp.
+- Reading outside your working directories in auto mode
+  - 🔴 Added a check to auto mode so that a shell command stopped by `permissions.blockReadsOutsideWorkingDirectories` still needs your approval, instead of going to the classifier, when it also trips another safety check that the classifier isn't allowed to approve.
+  - 🟢 Changed auto mode, and plan mode when it runs on auto, to let auto mode's classifier decide about shell commands that `permissions.blockReadsOutsideWorkingDirectories` used to ask you about. Such a command can now read outside your working directories without asking you. This needs a direct connection to Anthropic: on Bedrock, Vertex, Foundry and gateways these commands still ask. `Read` still refuses outside files.
+  - 🟢 Changed PowerShell commands that `permissions.blockReadsOutsideWorkingDirectories` used to ask you about so that auto mode's classifier can decide instead, in auto mode and in plan mode running on auto. This needs auto mode's server-side classifier on a direct connection to Anthropic, so on Bedrock, Vertex, Foundry and gateways they still ask. `ask` rules still ask too, and so does a command that `dangerouslyDisableSandbox` would take out of the sandbox.
+- Resuming subagents
+  - 🔴 Changed permission handling when cloud sessions restart: a resumed subagent's top-level tool call that had already launched a child agent before the interruption can go ahead without asking the permission handler again.
+  - 🔴 Changed resumed subagents to keep the stricter permission mode when `Agent` rules or a `PreToolUse` hook block restoring a more permissive one. The hook receives a request described as `Resume agent`, but it can't stop the resume: the agent still resumes, in the stricter mode.
+- Saving and publishing plugins to claude.ai
+  - 🔴 Made saving a plugin to My Uploads replace any plugin with the same name already in your account.
+- Standalone Claude Design
+  - 🔴 Changed `claude mcp login` for a Claude Design server to say `Standalone Claude Design has closed, so this server no longer works. Claude Design now lives in Claude.` instead of sending you to `/design-login`. The old sign-in notice, which said the sign-in works until standalone closes by December 14, 2026, went away with the `/design-login` screen.
+- Sandbox paths
+  - 🔴 Changed the sandbox on Linux and Windows Subsystem for Linux to ignore read and write paths from project and local settings that still hold a `..` segment when they're checked, and read paths that end in `**/.`. The debug log names each one. A path that only such an entry opened stops opening.
+
+**[…and 2,494 more](releases/2.1.349.md)**
 
 ---
 
