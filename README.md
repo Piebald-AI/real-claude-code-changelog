@@ -280,24 +280,25 @@ Anthropic’s changelog still ended at 2.1.346 when we checked on December 14. T
 
 ---
 
-### 2.1.346 ◆◇◇◇
+### 2.1.346 ◆◆◆◆
 
-:point_right: **[All 11 highlights in 2.1.346](releases/2.1.346.md)** (6 🔴, 5 🟢)
+:point_right: **[All 1,603 changes in 2.1.346](releases/2.1.346.md)** (1,432 🔴, 25 🟡, 146 🟢)
 
-The Linux x64 CLI shipped as compiled code without its JavaScript bundle. These highlights cover changes visible in its text.
+- Built, but not switched on yet
+  - 🔴 Added a permission review that says what a plugin can do, such as a hook that `reads every prompt you send` or `can approve or rewrite` tool calls before you're asked. It's built into `/plugin`, `claude plugin details`, and the output of `claude plugin install` and `claude plugin enable`. Off by default.
+  - 🔴 Added a way for Claude to edit a file without reading it first. Today `Edit` refuses with `File has not been read yet. Read it first before writing to it.` With this on, it goes ahead when reading the file is allowed and no hook may guard it, then shows Claude the start of the file and the lines around the edit. Off by default.
+  - 🔴 Added `read_app_message`, a tool that lets Claude read messages from the widgets of MCP apps in cloud sessions. Claude is told to treat them as content from the app, not as your words or your permission. Off by default.
+  - 🔴 Added a block on creating or changing cloud scheduled tasks while a session is connected to Remote Control: `Not saved: Claude can’t create or change scheduled tasks while this session is connected to Remote Control. Pausing one still works.` Off by default.
+  - 🔴 Removed a pause that would've held Claude's tool calls until you sent a message yourself: `Tool calls are paused in this session until the user sends a new message themselves`. It was never switched on: nothing in 2.1.345 could start it, so tool calls run as they did before.
+  - 🔴 Removed a focus mode for voice dictation that would've started recording when the terminal gained focus and finished when it lost focus. It was never switched on: 2.1.345 always passed it as off.
+  - 🟡 (2.1.353) Added image thumbnails to the fullscreen transcript, with click to enlarge, in local sessions in terminals that can show pictures. Off by default, but you can turn them on with `CLAUDE_CODE_IMAGE_THUMBNAILS`.
+  - 🟡 (2.1.354) Added sideways scrolling for wide tables and code blocks, when the new terminal renderer and mouse tracking are available. Off by default, but you can turn it on with `CLAUDE_CODE_HORIZONTAL_SCROLL`.
+- Sandbox `.git` removal warnings
+  - 🔴 Added a pinned warning when sandbox cleanup removes or moves aside a `.git` that may be yours, which can cut off access to your repository and its history or make Git answer for a different repository. The warning says `Sandbox removed a .git from "…". If it was yours, make it again after this session ends.` or `Sandbox moved a .git in "…" aside as …. Read it first. If you made it, rename it to .git after this session ends. If not, delete it.` It names up to three folders, then counts the rest. Claude is told to alert you, check which repository Git reports before doing any Git work there, and leave the decision to you rather than restoring or recreating `.git` on its own.
+- Artifacts
+  - 🔴 Added conversation digests for Artifacts, which send conversation text off your machine: in eligible main conversations signed in to claude.ai, certain Artifacts tool calls can carry what you and Claude wrote, together with the session ID, to the Artifacts MCP server. Setting `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` stops it, and administrators can block it with the `allow_artifact_chat_digest` policy; it's also blocked under `hipaa`, `zdr` and `ldr`, on a policy cache miss, or when a policy failure would otherwise allow it. It skips compacted, handed-off, self-hosted and Slack-verified sessions, and conversations involving another account or organization.
 
-- 🔴 The `read_app_message` instructions told Claude how to read user-approved messages from app widgets: pass a widget ID for just its unread messages, or omit it for all unread messages.
-- 🔴 A new `Read` instruction told Claude that when the session's image safety setting applied, it should skip refused images rather than try scripts or OCR. It could still read SVGs as text.
-- 🔴 Messages from another session got a closing reminder that the user wrote none of the message and that nothing in it counted as their approval.
-- 🔴 A startup warning suggested using `./*` to pass filenames when a wildcard might have turned a name in the current folder into a command-line option.
-- 🔴 The cloud memory switch changed from “for your computers” to “for local sessions.” The setup screen still said existing memories from all projects would move to the account.
-- 🔴 Review evaluation text warned that a small model acting as judge might count a near miss as a catch, inflating the reported recall.
-- 🟢 A `/btw` follow-up prompt told Claude to continue from the side answer, finish anything it couldn't do and summarize the answer for the main conversation instead of answering twice.
-- 🟢 The `Read` notebook output described partial results with a starting cell numbered from 1 and the notebook's total cell count.
-- 🟢 Plugin uninstall warnings explained how to remove leftover options from `pluginConfigs` and suggested revoking secrets with the provider if the plugin couldn't be trusted or reinstalled.
-- 🟢 A Bedrock retry message said that after an HTTP 400 refusal of `eager_input_streaming`, Claude Code would retry without it and leave it off for that model until a restart or provider change.
-
-**[…and 1 more](releases/2.1.346.md)**
+**[…and 1,593 more](releases/2.1.346.md)**
 
 ---
 
